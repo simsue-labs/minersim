@@ -166,6 +166,7 @@ minersim lint my_mechanism.py        # does our consensus rule hold together at 
 # .github/workflows/subnet-sim.yml
 - uses: simsue-labs/minersim@main
   with:
+    mechanism: my_mechanism.py     # optional: lint the rule first (fails on a hard check)
     scenario: scenarios/sybil.yaml
     strict: "true"
 ```

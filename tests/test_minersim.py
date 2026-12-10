@@ -321,7 +321,12 @@ def test_action_manifest_points_at_the_cli():
 
     manifest = yaml.safe_load((ROOT / "action.yml").read_text())
     assert manifest["runs"]["using"] == "composite"
-    assert manifest["inputs"]["scenario"]["required"] is True
+    # either a scenario or a mechanism is required, and the guard step enforces it
+    assert manifest["inputs"]["scenario"]["required"] is False
+    assert manifest["inputs"]["mechanism"]["required"] is False
+    steps = json.dumps(manifest["runs"]["steps"])
+    assert "set either 'scenario' or 'mechanism'" in steps
+    assert "lint" in steps
     text = json.dumps(manifest)
     assert "minersim" in text and "@main" in text
 
