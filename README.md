@@ -40,6 +40,11 @@ equal            98.2%       1.8%     0.035   14.8%  0.297           –
 Same seed, same miners, same answers — only the mechanism changes. That is the comparison a
 subnet team cannot currently make before deploying.
 
+## Verify the claims
+
+[`docs/JUDGE_CHECKLIST.md`](docs/JUDGE_CHECKLIST.md) lists the commands behind every number in this
+README, with the expected output from a clean clone.
+
 ## Install
 
 ```bash
