@@ -480,3 +480,95 @@ def test_transport_and_timing_are_validated():
             assert want in str(exc), (want, str(exc))
         else:  # pragma: no cover
             raise AssertionError(f"{bad} was accepted")
+
+
+# --- lint: property checks for a team's own consensus function -------------------
+
+LINT_MEDIAN = """
+def consensus(stakes, answers):
+    xs = sorted(answers.values())
+    if not xs:
+        return 0.5
+    mid = len(xs) // 2
+    return xs[mid] if len(xs) % 2 else (xs[mid - 1] + xs[mid]) / 2
+"""
+
+LINT_RANDOM = """
+import random
+
+def consensus(stakes, answers):
+    return 0.4 + random.random() * 0.01
+"""
+
+LINT_ORDER = """
+def consensus(stakes, answers):
+    first = list(answers)[0]
+    return answers[first]
+"""
+
+LINT_NAN_ON_SILENCE = """
+def consensus(stakes, answers):
+    if not answers:
+        return float("nan")
+    return sum(answers.values()) / len(answers)
+"""
+
+
+def _write_plugin(tmp_path, source, name="mech.py"):
+    p = tmp_path / name
+    p.write_text(source)
+    return p
+
+
+def test_lint_passes_a_sane_mechanism(tmp_path):
+    from minersim.lint import failed, lint_consensus
+    from minersim.plugins import load_consensus
+
+    checks = lint_consensus(load_consensus(_write_plugin(tmp_path, LINT_MEDIAN)))
+    assert all(c.ok for c in checks), [(c.name, c.detail) for c in checks]
+    assert failed(checks) == []
+
+
+def test_lint_flags_a_nondeterministic_mechanism(tmp_path):
+    from minersim.lint import lint_consensus
+    from minersim.plugins import load_consensus
+
+    checks = {c.name: c for c in lint_consensus(load_consensus(_write_plugin(tmp_path, LINT_RANDOM)))}
+    assert checks["deterministic"].hard and not checks["deterministic"].ok
+    assert "then" in checks["deterministic"].detail
+
+
+def test_lint_flags_uid_order_dependence_as_a_note(tmp_path):
+    from minersim.lint import lint_consensus
+    from minersim.plugins import load_consensus
+
+    checks = {c.name: c for c in lint_consensus(load_consensus(_write_plugin(tmp_path, LINT_ORDER)))}
+    assert not checks["labels"].ok
+    # a mechanism that reads only the first responder is odd, not undefined: no hard failure
+    assert all(c.ok for c in checks.values() if c.hard)
+
+
+def test_lint_fails_a_mechanism_that_returns_nan_on_silence(tmp_path):
+    from minersim.lint import lint_consensus
+    from minersim.plugins import load_consensus
+
+    checks = {c.name: c for c in lint_consensus(load_consensus(_write_plugin(tmp_path, LINT_NAN_ON_SILENCE)))}
+    assert not checks["silence"].ok and checks["silence"].hard
+
+
+def test_lint_cli_exit_codes_and_json(tmp_path, capsys):
+    import json
+
+    from minersim.cli import main
+
+    good = _write_plugin(tmp_path, LINT_MEDIAN, "good.py")
+    bad = _write_plugin(tmp_path, LINT_RANDOM, "bad.py")
+    assert main(["lint", str(good)]) == 0
+    good_out = capsys.readouterr().out
+    assert "PASS" in good_out and "FAIL" not in good_out
+    assert main(["lint", str(bad)]) == 1
+    assert "FAIL" in capsys.readouterr().out
+    assert main(["lint", str(bad), "--json"]) == 1
+    rows = json.loads(capsys.readouterr().out)
+    assert any(r["name"] == "deterministic" and not r["ok"] for r in rows)
+    assert main(["lint", str(tmp_path / "missing.py")]) == 2

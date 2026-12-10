@@ -50,12 +50,15 @@ workflow snippet.
   `tests/test_minersim.py::test_http_values_match_inproc` asserts they agree.
 - `minersim/validator.py` — stake-weighted median consensus, bonds, stake x bond weights, plus
   `trimmed`, `stake_capped` and `equal` for comparison on identical miners.
+- `minersim lint <file>` — a team's own `consensus()` is checked for the properties a rule needs
+  (finite, deterministic, one-responder, silence) with three advisory notes (labels, stake scaling,
+  bounds); `docs/PLUGINS.md` lists which failure is which.
 
 ## 5. Are the tests real?
 
 ```bash
 pip install -e ".[dev]"   # pytest is the only extra; plain . installs just the runner
-python -m pytest -q       # 42 passed
+python -m pytest -q       # 47 passed
 ```
 
 They cover validator maths, the scenario loader (including rejected inputs), the HTTP transport,

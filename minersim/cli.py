@@ -10,6 +10,8 @@ import time
 from pathlib import Path
 
 from .axon import AxonFarm
+from .lint import failed, lint_consensus
+from .plugins import PluginError, load_consensus
 from .report import build_report, check_expectations, verdict
 from .runner import compare, run_and_report
 from .scenarios import (
@@ -66,6 +68,13 @@ def main(argv: list[str] | None = None) -> int:
     p_init.add_argument("--out", default="scenarios")
     p_init.add_argument("--force", action="store_true")
 
+    p_lint = sub.add_parser(
+        "lint", help="check a mechanism file against consensus properties"
+    )
+    p_lint.add_argument("plugin", help="file that defines consensus(stakes, answers)")
+    p_lint.add_argument("--seed", type=int, default=0)
+    p_lint.add_argument("--json", action="store_true")
+
     args = parser.parse_args(argv)
 
     try:
@@ -84,10 +93,38 @@ def main(argv: list[str] | None = None) -> int:
             print(f"wrote {path}")
             print(f"next: minersim run {path}")
             return 0
+        if args.command == "lint":
+            return _cmd_lint(args)
         return _cmd_run(args)
     except ScenarioError as exc:
         print(f"minersim: {exc}", file=sys.stderr)
         return 2
+
+
+def _cmd_lint(args) -> int:
+    try:
+        fn = load_consensus(args.plugin)
+    except PluginError as exc:
+        print(f"minersim: {exc}", file=sys.stderr)
+        return 2
+    checks = lint_consensus(fn, seed=args.seed)
+    bad = failed(checks)
+    if args.json:
+        print(json.dumps([dataclasses.asdict(c) | {"hard": c.hard} for c in checks], indent=2))
+        return 1 if bad else 0
+    width = max(len(c.name) for c in checks)
+    for c in checks:
+        mark = "PASS" if c.ok else ("FAIL" if c.hard else "note")
+        print(f"{c.name:{width}}  {mark:4}  {c.detail}")
+    hard_bad = [c for c in bad if c.hard]
+    if hard_bad:
+        print(
+            f"minersim: {len(hard_bad)} hard check(s) failed: "
+            + ", ".join(c.name for c in hard_bad)
+        )
+    elif bad:
+        print(f"minersim: {len(bad)} advisory note(s); no hard failure")
+    return 1 if hard_bad else 0
 
 
 def _cmd_list(args) -> int:

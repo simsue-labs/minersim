@@ -159,6 +159,7 @@ Wire protocol and how to point your own validator at it: [docs/AXON.md](docs/AXO
 ```bash
 minersim init scenarios/my_subnet    # starter scenario you can edit
 minersim run sybil --strict          # exits 1 when an expectation fails
+minersim lint my_mechanism.py        # does our consensus rule hold together at all?
 ```
 
 ```yaml
@@ -204,7 +205,7 @@ minersim/
   runner.py      run + compare
   cli.py         run · list · compare · serve · validate
 scenarios/       6 ready scenarios
-tests/           42 tests (model, transports, schema, reports, CLI, compare, template, action, plugin)
+tests/           47 tests (model, transports, schema, reports, CLI, compare, template, action, plugin, lint)
 ```
 
 MIT · built for the 2026 Bittensor Global Hackathon, Track 2 (Tools and Infrastructure).
