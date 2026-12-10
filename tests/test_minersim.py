@@ -324,3 +324,20 @@ def test_action_manifest_points_at_the_cli():
     assert manifest["inputs"]["scenario"]["required"] is True
     text = json.dumps(manifest)
     assert "minersim" in text and "@main" in text
+
+
+def test_zero_total_stake_is_a_load_error():
+    """A scenario where every miner holds no stake is unusable, not a crash."""
+    from minersim.scenarios import ScenarioError, parse_scenario
+
+    data = {
+        "name": "zero",
+        "seed": 1,
+        "miners": [{"uid": 0, "stake": 0}, {"uid": 1, "stake": 0}],
+    }
+    try:
+        parse_scenario(data, source="zero.yaml")
+    except ScenarioError as exc:
+        assert "total stake" in str(exc)
+    else:  # pragma: no cover - the assertion below is the test
+        raise AssertionError("zero total stake was accepted")

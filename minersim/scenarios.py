@@ -108,6 +108,12 @@ def parse_scenario(data: dict, source: str = "<dict>") -> Scenario:
             )
         )
 
+    # Every weighted protocol divides by the total stake, so a scenario whose
+    # miners all hold zero stake used to reach the validator and die with a
+    # ZeroDivisionError traceback instead of a load-time message.
+    if sum(m.stake for m in miners) <= 0:
+        raise ScenarioError(f"{source}: total stake must be greater than zero")
+
     expect = Expectations(**(data.get("expect") or {}))
 
     try:
