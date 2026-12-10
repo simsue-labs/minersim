@@ -29,6 +29,9 @@ $ minersim run sybil
 
 Same miners, same seed: `minersim compare sybil` shows a per-UID stake cap taking that 0.425 to **0.055**.
 
+Measured cost of that comparison on a laptop (2026-12-11): **0.26–0.27 s** warm, **1.15 s** including the
+interpreter start — four mechanisms over 6 rounds × 16 questions × 10 miners.
+
 ```console
 $ minersim run sybil
 MinerSim · sybil · yuma · inproc
