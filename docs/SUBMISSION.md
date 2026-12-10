@@ -10,6 +10,7 @@ reviewer can check the project page against the repository without guessing.
 | Project page | https://www.hackquest.io/ko/projects/MinerSim |
 | Repository | https://github.com/simsue-labs/minersim (MIT) |
 | Demo video (3 min) | https://youtu.be/Nc5eCQmniBc |
+| Reproduction clip (48 s) | https://simsue-labs.github.io/minersim/demo/minersim-60s.mp4 |
 | Pitch (2 pages) | [`docs/MinerSim-pitch.pdf`](MinerSim-pitch.pdf) |
 | Payout address | `0x58413C1546d3dac727B8f8BFE4B7BB260ae7aB65` (EVM, BNB Chain) |
 | Team | Solo — Hyeokjun Jeong (Busan, KR), simsue1234@gmail.com |
@@ -32,7 +33,7 @@ git clone https://github.com/simsue-labs/minersim && cd minersim
 python3 -m pip install -e .          # PyYAML is the only dependency
 minersim compare sybil               # four mechanisms, identical miners
 make demo                            # all six scenarios
-python -m pytest -q                  # 38 passed (34 at submission)
+python -m pytest -q                  # 39 passed (34 at submission)
 ```
 
 Every number quoted in the README has its command and expected output in
