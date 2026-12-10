@@ -45,6 +45,14 @@ subnet team cannot currently make before deploying.
 [`docs/JUDGE_CHECKLIST.md`](docs/JUDGE_CHECKLIST.md) lists the commands behind every number in this
 README, with the expected output from a clean clone.
 
+## 60-second quickstart
+
+```bash
+git clone https://github.com/simsue-labs/minersim && cd minersim
+python3 -m pip install -e .
+minersim compare sybil        # the table below, no chain, no stake, no key
+```
+
 ## Install
 
 ```bash
