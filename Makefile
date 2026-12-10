@@ -4,7 +4,7 @@ PYTHON ?= python
 .PHONY: help test compare demo
 
 help:
-	@echo "make test     - the test suite"
+	@echo "make test     - the test suite (needs pip install -e .[dev] for pytest)"
 	@echo "make compare  - run the sybil scenario under four mechanisms (prints the table in the README)"
 	@echo "make demo     - the commands the 3-minute demo video runs"
 

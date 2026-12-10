@@ -6,7 +6,7 @@ Every row is a command or a file in this repository; the quoted output is from a
 ## 1. Does it run, and does it reproduce the claimed numbers?
 
 ```bash
-pip install -e .
+pip install -e ".[dev]"        # .[dev] adds pytest; plain . is enough to run scenarios
 minersim compare sybil
 ```
 
@@ -54,7 +54,8 @@ workflow snippet.
 ## 5. Are the tests real?
 
 ```bash
-python -m pytest -q      # 34 passed
+pip install -e ".[dev]"   # pytest is the only extra; plain . installs just the runner
+python -m pytest -q       # 34 passed
 ```
 
 They cover validator maths, the scenario loader (including rejected inputs), the HTTP transport,
