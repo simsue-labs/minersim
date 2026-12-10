@@ -161,7 +161,7 @@ minersim/
   runner.py      run + compare
   cli.py         run · list · compare · serve · validate
 scenarios/       6 ready scenarios
-tests/           33 tests (model, transports, schema, reports, CLI, compare, template, action)
+tests/           34 tests (model, transports, schema, reports, CLI, compare, template, action)
 ```
 
 MIT · built for the 2026 Bittensor Global Hackathon, Track 2 (Tools and Infrastructure).
