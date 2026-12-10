@@ -22,6 +22,7 @@ SCENARIO_KEYS = {
     "base_port",
     "validator",
     "expect",
+    "plugin",
     "miners",
 }
 MINER_KEYS = {
@@ -69,12 +70,15 @@ def parse_scenario(data: dict, source: str = "<dict>") -> Scenario:
     validator = data.get("validator") or {}
     _unknown(
         validator,
-        {"protocol", "alpha", "bond_decay", "tolerance", "stake_cap_factor"},
+        {"protocol", "alpha", "bond_decay", "tolerance", "stake_cap_factor", "plugin"},
         f"{source}.validator",
     )
     protocol = validator.get("protocol", data.get("protocol", "yuma"))
-    if protocol not in PROTOCOLS:
-        raise ScenarioError(f"{source}: protocol {protocol!r} not in {PROTOCOLS}")
+    if protocol != "plugin" and protocol not in PROTOCOLS:
+        raise ScenarioError(f"{source}: protocol {protocol!r} not in {PROTOCOLS + ('plugin',)}")
+    plugin = validator.get("plugin", data.get("plugin"))
+    if protocol == "plugin" and not plugin:
+        raise ScenarioError(f"{source}: protocol 'plugin' needs a 'plugin:' path")
 
     miners_raw = data.get("miners")
     if not miners_raw:
@@ -125,6 +129,7 @@ def parse_scenario(data: dict, source: str = "<dict>") -> Scenario:
             questions_per_round=int(data.get("questions_per_round", 16)),
             miners=miners,
             protocol=protocol,
+            plugin=str(plugin) if plugin else None,
             transport=str(data.get("transport", "inproc")),
             timeout_ms=float(data.get("timeout_ms", 250.0)),
             alpha=float(validator.get("alpha", 1.0)),

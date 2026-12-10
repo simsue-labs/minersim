@@ -76,6 +76,19 @@ Or without installing: `python3 -m minersim run weight_copying`.
 
 Run all six: `make demo` (or `for s in $(ls scenarios | sed 's/.yaml//'); do minersim run $s; done`).
 
+## Bring your own mechanism
+
+The four built-in protocols are not the point — a team's own rule is. Point a scenario at a Python
+file and MinerSim runs it against the same scenarios, the same adversaries and the same report:
+
+```yaml
+validator:
+  protocol: plugin
+  plugin: ./my_mechanism.py     # def consensus(stakes, answers) -> float
+```
+
+[`docs/PLUGINS.md`](docs/PLUGINS.md) is the contract, including what the loader refuses.
+
 ## A scenario is a file
 
 ```yaml

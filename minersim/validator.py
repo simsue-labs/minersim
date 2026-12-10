@@ -15,11 +15,13 @@ from .axon import make_transport
 from .model import Miner, Response, Scenario, gini, pearson, stable_seed
 
 PROTOCOLS = ("yuma", "trimmed", "stake_capped", "equal")
+PLUGIN_PROTOCOL = "plugin"
 PROTOCOL_NOTES = {
     "yuma": "stake-weighted median consensus, weight = stake share x bond",
     "trimmed": "10% trimmed stake-weighted mean consensus, same weights",
     "stake_capped": "per-UID stake capped at 1/n, capped stake x bond",
     "equal": "plain median consensus, weight = bond only (no stake)",
+    "plugin": "consensus() from the file the scenario names in `plugin:`",
 }
 
 
@@ -95,6 +97,13 @@ class Validator:
         return max(m.stake, 0.0)
 
     def _consensus(self, answers: dict[int, float | None], protocol: str) -> float:
+        if protocol == PLUGIN_PROTOCOL:
+            from .plugins import call_consensus, load_consensus
+
+            fn = load_consensus(self.scenario.plugin or "")
+            stakes = {m.uid: max(m.stake, 0.0) for m in self.scenario.miners}
+            present = {uid: v for uid, v in answers.items() if v is not None}
+            return call_consensus(fn, stakes, present)
         pairs = [
             (self._effective_stake(self._miner(uid), protocol), value)
             for uid, value in answers.items()

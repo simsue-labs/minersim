@@ -105,6 +105,7 @@ class Scenario:
     questions_per_round: int = 16
     miners: list[Miner] = field(default_factory=list)
     protocol: str = "yuma"
+    plugin: str | None = None
     transport: str = "inproc"
     timeout_ms: float = 250.0
     alpha: float = 1.0
@@ -118,6 +119,8 @@ class Scenario:
     def __post_init__(self) -> None:
         if not self.miners:
             raise ValueError("scenario has no miners")
+        if self.protocol == "plugin" and not self.plugin:
+            raise ValueError("protocol 'plugin' needs a 'plugin:' path")
         uids = [m.uid for m in self.miners]
         if len(set(uids)) != len(uids):
             raise ValueError("duplicate uid in scenario")

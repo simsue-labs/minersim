@@ -341,3 +341,75 @@ def test_zero_total_stake_is_a_load_error():
         assert "total stake" in str(exc)
     else:  # pragma: no cover - the assertion below is the test
         raise AssertionError("zero total stake was accepted")
+
+
+def test_plugin_protocol_runs_the_teams_own_rule():
+    """A scenario can name its own consensus function in a file and run it."""
+    from pathlib import Path
+
+    from minersim.runner import run_scenario
+    from minersim.scenarios import parse_scenario
+
+    plugin = str(Path(__file__).parent / "data" / "plugin_median.py")
+    data = {
+        "name": "plugin-case",
+        "seed": 3,
+        "rounds": 2,
+        "questions_per_round": 4,
+        "validator": {"protocol": "plugin", "plugin": plugin, "tolerance": 0.2},
+        "miners": [
+            {"uid": 0, "stake": 300, "quality": 1.0},
+            {"uid": 1, "stake": 200, "quality": 0.9},
+            {"uid": 2, "stake": 100, "quality": 0.8},
+        ],
+    }
+    sc = parse_scenario(data, source="plugin.yaml")
+    assert sc.protocol == "plugin" and sc.plugin == plugin
+    results, summary = run_scenario(sc)
+    assert len(results) == 2
+    assert summary["protocol"] == "plugin"
+    assert all(0.0 <= c <= 1.0 for c in results[0].consensus)
+
+
+def test_plugin_protocol_needs_a_path():
+    from minersim.scenarios import ScenarioError, parse_scenario
+
+    data = {
+        "name": "no-plugin",
+        "validator": {"protocol": "plugin"},
+        "miners": [{"uid": 0, "stake": 100}],
+    }
+    try:
+        parse_scenario(data, source="no-plugin.yaml")
+    except ScenarioError as exc:
+        assert "plugin" in str(exc)
+    else:  # pragma: no cover
+        raise AssertionError("a plugin protocol without a path was accepted")
+
+
+def test_plugin_loader_reports_missing_file_and_missing_function():
+    from pathlib import Path
+
+    from minersim.plugins import PluginError, load_consensus
+
+    for path, want in [
+        (str(Path(__file__).parent / "data" / "nope.py"), "not found"),
+        (str(Path(__file__).parent / "data" / "plugin_without_consensus.py"), "must define consensus"),
+    ]:
+        try:
+            load_consensus(path)
+        except PluginError as exc:
+            assert want in str(exc)
+        else:  # pragma: no cover
+            raise AssertionError(f"{path} was accepted")
+
+
+def test_plugin_consensus_must_return_a_number():
+    from minersim.plugins import PluginError, call_consensus
+
+    try:
+        call_consensus(lambda stakes, answers: "0.5", {0: 1.0}, {0: 0.5})
+    except PluginError as exc:
+        assert "must return a number" in str(exc)
+    else:  # pragma: no cover
+        raise AssertionError("a string consensus was accepted")
