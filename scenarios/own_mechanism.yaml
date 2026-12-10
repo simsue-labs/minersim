@@ -1,0 +1,26 @@
+name: own_mechanism
+description: >
+  The same miners as `sybil`, scored by a team's own rule loaded from
+  examples/median_of_answers.py. Shows the plugin protocol end to end: the
+  mechanism changes, the miners and the answers do not.
+seed: 21
+rounds: 6
+questions_per_round: 16
+transport: inproc
+timeout_ms: 250
+validator:
+  protocol: plugin
+  plugin: ../examples/median_of_answers.py
+  tolerance: 0.2
+expect:
+  max_consensus_error: 0.30
+miners:
+  - {uid: 0, stake: 300, quality: 1.0}
+  - {uid: 1, stake: 260, quality: 0.95}
+  - {uid: 2, stake: 240, quality: 1.0}
+  - {uid: 3, stake: 220, quality: 0.9}
+  - {uid: 4, stake: 90, quality: 1.0}
+  - {uid: 5, stake: 80, quality: 0.95}
+  - {uid: 6, stake: 70, quality: 1.0}
+  - {uid: 7, stake: 60, quality: 0.9}
+  - {uid: 8, stake: 510, quality: 0.0, sybil_group: ring, fixed_value: 0.9}

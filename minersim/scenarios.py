@@ -79,6 +79,15 @@ def parse_scenario(data: dict, source: str = "<dict>") -> Scenario:
     plugin = validator.get("plugin", data.get("plugin"))
     if protocol == "plugin" and not plugin:
         raise ScenarioError(f"{source}: protocol 'plugin' needs a 'plugin:' path")
+    if plugin:
+        # A relative plugin path is read next to the scenario file first, so a
+        # scenario and its mechanism can live together; only then from the
+        # working directory, which is what a reviewer typing the command has.
+        p = Path(str(plugin)).expanduser()
+        if not p.is_absolute():
+            beside = Path(source).expanduser().parent / p
+            if beside.is_file():
+                plugin = str(beside)
 
     miners_raw = data.get("miners")
     if not miners_raw:

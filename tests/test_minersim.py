@@ -413,3 +413,17 @@ def test_plugin_consensus_must_return_a_number():
         assert "must return a number" in str(exc)
     else:  # pragma: no cover
         raise AssertionError("a string consensus was accepted")
+
+
+def test_example_plugin_and_scenario_stay_in_step():
+    """The shipped example scenario must keep resolving its own plugin file."""
+    from pathlib import Path
+
+    from minersim.scenarios import parse_scenario
+
+    root = Path(__file__).resolve().parent.parent
+    sc = parse_scenario({"name": "x", "miners": [{"uid": 0}], "validator": {
+        "protocol": "plugin", "plugin": "./examples/median_of_answers.py"}},
+        source=str(root / "scenarios" / "own_mechanism.yaml"))
+    assert sc.plugin is not None and Path(sc.plugin).name == "median_of_answers.py"
+    assert Path(sc.plugin).is_file()
