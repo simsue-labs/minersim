@@ -32,7 +32,7 @@ git clone https://github.com/simsue-labs/minersim && cd minersim
 python3 -m pip install -e .          # PyYAML is the only dependency
 minersim compare sybil               # four mechanisms, identical miners
 make demo                            # all six scenarios
-python -m pytest -q                  # 34 passed
+python -m pytest -q                  # 38 passed (34 at submission)
 ```
 
 Every number quoted in the README has its command and expected output in
@@ -62,5 +62,7 @@ Every number quoted in the README has its command and expected output in
 - 2026-12-11 06:38 KST — submitted on HackQuest (project page shows "submitted to
   2026 Bittensor Global Hackathon").
 - Repository HEAD at submission: `4ae6238` (34 tests, CI green on Python 3.10 and 3.12).
+- Since submission: a plugin protocol for a team's own consensus rule (`docs/PLUGINS.md`) took the
+  suite to 38; the README states the current count and CI runs it on every push.
 - Work continues on the same public repository while judging is open; the README states the
   test count and CI state, and `docs/JUDGE_CHECKLIST.md` is kept in step with it.
