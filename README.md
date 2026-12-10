@@ -2,6 +2,8 @@
 
 **Reproducible local stress tests for Bittensor-style subnets — no chain, no stake, no testnet.**
 
+[Demo video (3 min)](https://youtu.be/Nc5eCQmniBc) · [Two-page pitch](docs/MinerSim-pitch.pdf) · [Scenario reference](docs/SCENARIOS.md) · [HTTP axon protocol](docs/AXON.md) · CI green on Python 3.10 and 3.12
+
 A subnet's incentive mechanism is code that decides who gets paid. Today the only way to learn
 whether it survives weight copying, a sybil ring, lazy miners or flaky axons is to deploy to
 testnet and watch. MinerSim runs that loop on your laptop in under a second: a mock metagraph,

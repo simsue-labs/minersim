@@ -1,0 +1,46 @@
+{
+  "scenario": "sybil",
+  "seed": 21,
+  "rows": [
+    {
+      "protocol": "yuma",
+      "honest_weight_share": 0.9588,
+      "dishonest_weight_share": 0.0412,
+      "consensus_error": 0.4247,
+      "top_weight_share": 0.2514,
+      "weight_gini": 0.4486,
+      "copier_gap": null,
+      "wall_s": 0.009
+    },
+    {
+      "protocol": "trimmed",
+      "honest_weight_share": 0.9588,
+      "dishonest_weight_share": 0.0412,
+      "consensus_error": 0.1952,
+      "top_weight_share": 0.2514,
+      "weight_gini": 0.4486,
+      "copier_gap": null,
+      "wall_s": 0.009
+    },
+    {
+      "protocol": "stake_capped",
+      "honest_weight_share": 0.9734,
+      "dishonest_weight_share": 0.0266,
+      "consensus_error": 0.0554,
+      "top_weight_share": 0.2159,
+      "weight_gini": 0.4404,
+      "copier_gap": null,
+      "wall_s": 0.011
+    },
+    {
+      "protocol": "equal",
+      "honest_weight_share": 0.9822,
+      "dishonest_weight_share": 0.0178,
+      "consensus_error": 0.0347,
+      "top_weight_share": 0.1481,
+      "weight_gini": 0.2975,
+      "copier_gap": null,
+      "wall_s": 0.009
+    }
+  ]
+}
