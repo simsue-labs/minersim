@@ -460,3 +460,23 @@ def test_expectations_are_validated():
             assert want in str(exc), (want, str(exc))
         else:  # pragma: no cover
             raise AssertionError(f"{bad} was accepted")
+
+
+def test_transport_and_timing_are_validated():
+    """An unknown transport, a non-positive timeout or an impossible port are load errors."""
+    from minersim.scenarios import ScenarioError, parse_scenario
+
+    base = {"name": "t", "miners": [{"uid": 0, "stake": 10}]}
+    for bad, want in [
+        ({"transport": "carrier-pigeon"}, "transport must be"),
+        ({"timeout_ms": 0}, "timeout_ms must be greater"),
+        ({"timeout_ms": -5}, "timeout_ms must be greater"),
+        ({"base_port": 70000}, "base_port must be between"),
+        ({"base_port": 80}, "base_port must be between"),
+    ]:
+        try:
+            parse_scenario({**base, **bad}, source="t.yaml")
+        except ScenarioError as exc:
+            assert want in str(exc), (want, str(exc))
+        else:  # pragma: no cover
+            raise AssertionError(f"{bad} was accepted")

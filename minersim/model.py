@@ -125,6 +125,12 @@ class Scenario:
             raise ValueError("scenario needs at least one round")
         if self.questions_per_round < 1:
             raise ValueError("scenario needs at least one question per round")
+        if self.transport not in ("inproc", "http"):
+            raise ValueError(f"transport must be 'inproc' or 'http', not {self.transport!r}")
+        if self.timeout_ms <= 0:
+            raise ValueError("timeout_ms must be greater than zero")
+        if not 1024 <= self.base_port <= 65535:
+            raise ValueError(f"base_port must be between 1024 and 65535, not {self.base_port}")
         uids = [m.uid for m in self.miners]
         if len(set(uids)) != len(uids):
             raise ValueError("duplicate uid in scenario")
