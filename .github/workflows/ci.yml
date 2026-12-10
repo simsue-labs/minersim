@@ -25,7 +25,7 @@ jobs:
           for s in sybil weight_copying lazy_miner latency_spike churn poisoned_data; do
             python -m minersim run "$s" --out reports --quiet
           done
-      - name: Mechanism gate (must fail: plain yuma pays the copier)
+      - name: Mechanism gate (must fail - plain yuma pays the copier)
         run: |
           if python -m minersim run weight_copying --strict --quiet; then
             echo "expected weight_copying to fail its expectation"; exit 1
