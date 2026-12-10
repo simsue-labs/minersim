@@ -10,6 +10,25 @@ testnet and watch. MinerSim runs that loop on your laptop in under a second: a m
 mock axons that speak real HTTP, a Yuma-style validator, a scenario file and a report you can
 read — or fail a pull request with.
 
+## Two scenarios, measured (from a clean clone)
+
+```console
+$ minersim run weight_copying
+  honest weight 74.1% | dishonest 25.9% | consensus err 0.049 | fail 1.2%
+  [PASS] copier score gap <= 0.001 (bound 0.02)   # a copier gains nothing over its source
+  verdict FAIL                                     # and keeps 25.9% of emissions anyway
+```
+
+```console
+$ minersim run sybil
+  honest weight 95.9% | dishonest 4.1% | consensus err 0.425 | fail 0.0%
+  [PASS] honest weight share >= 0.9588 (bound 0.5) # the weight dashboard looks healthy
+  [FAIL] consensus error <= 0.4247 (bound 0.08)    # consensus itself is captured
+  verdict FAIL
+```
+
+Same miners, same seed: `minersim compare sybil` shows a per-UID stake cap taking that 0.425 to **0.055**.
+
 ```console
 $ minersim run sybil
 MinerSim · sybil · yuma · inproc
