@@ -109,14 +109,19 @@ Wire protocol and how to point your own validator at it: [docs/AXON.md](docs/AXO
 ## Use it as a gate
 
 ```bash
-minersim run sybil --strict     # exits 1 when an expectation fails
+minersim init scenarios/my_subnet    # starter scenario you can edit
+minersim run sybil --strict          # exits 1 when an expectation fails
 ```
 
 ```yaml
-# .github/workflows/ci.yml
-- run: pip install -e . && pytest -q
-- run: minersim run weight_copying --strict
+# .github/workflows/subnet-sim.yml
+- uses: simsue-labs/minersim@main
+  with:
+    scenario: scenarios/sybil.yaml
+    strict: "true"
 ```
+
+A composite action, its inputs and a worked gate example: [docs/GITHUB_ACTION.md](docs/GITHUB_ACTION.md).
 
 `reports/<scenario>.html` is a single self-contained file (no JS, no CDN) with the verdict,
 weight distribution, per-round honest/adversarial share, consensus error, copier fingerprints
@@ -147,7 +152,7 @@ minersim/
   runner.py      run + compare
   cli.py         run · list · compare · serve · validate
 scenarios/       6 ready scenarios
-tests/           29 tests (model, transports, schema, reports, CLI, compare)
+tests/           33 tests (model, transports, schema, reports, CLI, compare, template, action)
 ```
 
 MIT · built for the 2026 Bittensor Global Hackathon, Track 2 (Tools and Infrastructure).

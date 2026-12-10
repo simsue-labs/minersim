@@ -1,0 +1,11 @@
+name: action_smoke
+seed: 41
+rounds: 3
+questions_per_round: 8
+expect:
+  min_honest_weight_share: 0.5
+miners:
+  - {uid: 0, stake: 300}
+  - {uid: 1, stake: 250}
+  - {uid: 2, stake: 200, behavior: lazy}
+  - {uid: 3, stake: 150}

@@ -12,7 +12,14 @@ from pathlib import Path
 from .axon import AxonFarm
 from .report import build_report, check_expectations, verdict
 from .runner import compare, run_and_report
-from .scenarios import ScenarioError, builtin_paths, builtin_scenarios, load_scenario, resolve
+from .scenarios import (
+    ScenarioError,
+    builtin_paths,
+    builtin_scenarios,
+    load_scenario,
+    resolve,
+    write_template,
+)
 from .validator import PROTOCOLS
 
 
@@ -54,6 +61,11 @@ def main(argv: list[str] | None = None) -> int:
     p_val = sub.add_parser("validate", help="parse a scenario and print its normalised form")
     p_val.add_argument("scenario")
 
+    p_init = sub.add_parser("init", help="write a starter scenario you can edit")
+    p_init.add_argument("name", nargs="?", default="my_subnet")
+    p_init.add_argument("--out", default="scenarios")
+    p_init.add_argument("--force", action="store_true")
+
     args = parser.parse_args(argv)
 
     try:
@@ -67,6 +79,11 @@ def main(argv: list[str] | None = None) -> int:
             return _cmd_compare(args)
         if args.command == "serve":
             return _cmd_serve(args)
+        if args.command == "init":
+            path = write_template(Path(args.out) / args.name, force=args.force)
+            print(f"wrote {path}")
+            print(f"next: minersim run {path}")
+            return 0
         return _cmd_run(args)
     except ScenarioError as exc:
         print(f"minersim: {exc}", file=sys.stderr)

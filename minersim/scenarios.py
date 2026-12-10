@@ -162,3 +162,43 @@ def resolve(name: str) -> Path:
             return candidate
     available = ", ".join(x.stem for x in builtin_paths())
     raise ScenarioError(f"scenario {name!r} not found (builtin: {available})")
+
+
+TEMPLATE = """# A MinerSim scenario. `minersim run <this file>` and read the report.
+name: my_subnet
+description: >
+  Replace the miners below with your subnet's real stake distribution and the
+  attack you want to survive. Run it, read the failing bound, then fix the
+  mechanism or the scenario — the seed keeps both runs comparable.
+seed: 7
+rounds: 6
+questions_per_round: 16
+transport: inproc          # or http for real sockets and timeouts
+timeout_ms: 250
+validator:
+  protocol: yuma           # yuma | trimmed | stake_capped | equal
+  bond_decay: 0.7
+  tolerance: 0.2           # |error| at which an answer scores 0
+expect:
+  min_honest_weight_share: 0.7
+  max_dishonest_weight_share: 0.25
+  max_failure_rate: 0.1
+miners:
+  - {uid: 0, stake: 400, quality: 1.0}
+  - {uid: 1, stake: 300, quality: 1.0}
+  - {uid: 2, stake: 200, quality: 0.9}
+  - {uid: 3, stake: 120, behavior: lazy}
+  - {uid: 4, stake: 100, behavior: copier, copy_of: 0}
+"""
+
+
+def write_template(path: str | Path, force: bool = False) -> Path:
+    """Write a commented starter scenario; never overwrite silently."""
+    target = Path(path)
+    if target.suffix not in {".yaml", ".yml", ".json"}:
+        target = target.with_suffix(".yaml")
+    if target.exists() and not force:
+        raise ScenarioError(f"{target} already exists (pass --force to overwrite)")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(TEMPLATE)
+    return target

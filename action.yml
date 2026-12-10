@@ -1,0 +1,47 @@
+name: MinerSim
+description: Run a subnet stress-test scenario and fail the job when the mechanism misses its bounds.
+branding:
+  icon: activity
+  color: green
+inputs:
+  scenario:
+    description: Scenario path or builtin name (sybil, weight_copying, lazy_miner, latency_spike, churn, poisoned_data).
+    required: true
+  rounds:
+    description: Override the number of rounds.
+    required: false
+    default: ""
+  strict:
+    description: Exit non-zero when an expectation fails (true/false).
+    required: false
+    default: "true"
+  out:
+    description: Directory for the JSON, HTML and Markdown reports.
+    required: false
+    default: minersim-reports
+  python-version:
+    description: Python used to run MinerSim.
+    required: false
+    default: "3.12"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install MinerSim
+      shell: bash
+      run: python -m pip install --quiet "git+https://github.com/simsue-labs/minersim@main"
+    - name: Run scenario
+      shell: bash
+      run: |
+        args=(run "${{ inputs.scenario }}" --out "${{ inputs.out }}")
+        if [ -n "${{ inputs.rounds }}" ]; then args+=(--rounds "${{ inputs.rounds }}"); fi
+        if [ "${{ inputs.strict }}" = "true" ]; then args+=(--strict); fi
+        minersim "${args[@]}"
+    - name: Upload report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: minersim-report
+        path: ${{ inputs.out }}/

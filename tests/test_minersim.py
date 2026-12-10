@@ -284,3 +284,43 @@ def test_cli_list_json(capsys):
     assert cli_main(["list", "--json"]) == 0
     rows = json.loads(capsys.readouterr().out)
     assert any(r.get("name") == "sybil" for r in rows)
+
+
+# -- init / packaging ------------------------------------------------------
+
+
+def test_init_writes_a_loadable_scenario(tmp_path):
+    from minersim.scenarios import write_template
+
+    path = write_template(tmp_path / "mine", force=False)
+    assert path.name == "mine.yaml"
+    sc = load_scenario(path)
+    assert sc.name == "my_subnet"
+    assert sc.expect.min_honest_weight_share == 0.7
+    results, _ = run_scenario(sc, 2)
+    assert results[-1].weights
+
+
+def test_init_refuses_to_overwrite(tmp_path):
+    from minersim.scenarios import write_template
+
+    write_template(tmp_path / "mine")
+    with pytest.raises(ScenarioError):
+        write_template(tmp_path / "mine")
+    assert write_template(tmp_path / "mine", force=True).exists()
+
+
+def test_cli_init(tmp_path, capsys):
+    assert cli_main(["init", "fresh", "--out", str(tmp_path)]) == 0
+    assert (tmp_path / "fresh.yaml").exists()
+    assert "minersim run" in capsys.readouterr().out
+
+
+def test_action_manifest_points_at_the_cli():
+    import yaml
+
+    manifest = yaml.safe_load((ROOT / "action.yml").read_text())
+    assert manifest["runs"]["using"] == "composite"
+    assert manifest["inputs"]["scenario"]["required"] is True
+    text = json.dumps(manifest)
+    assert "minersim" in text and "@main" in text
