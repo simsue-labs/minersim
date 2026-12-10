@@ -36,3 +36,14 @@ jobs:
         with:
           name: reports-${{ matrix.python }}
           path: reports/
+
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use this repository's composite action
+        uses: ./
+        with:
+          scenario: .github/actions-smoke/scenario.yaml
+          strict: "true"
+          out: action-reports
