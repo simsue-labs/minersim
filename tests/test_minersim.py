@@ -427,3 +427,18 @@ def test_example_plugin_and_scenario_stay_in_step():
         source=str(root / "scenarios" / "own_mechanism.yaml"))
     assert sc.plugin is not None and Path(sc.plugin).name == "median_of_answers.py"
     assert Path(sc.plugin).is_file()
+
+
+def test_empty_run_is_a_load_error():
+    """Zero rounds or zero questions used to be accepted and produced an empty report."""
+    from minersim.scenarios import ScenarioError, parse_scenario
+
+    for bad, want in [({"rounds": 0}, "at least one round"),
+                      ({"questions_per_round": 0}, "at least one question")]:
+        data = {"name": "empty", "miners": [{"uid": 0, "stake": 10}], **bad}
+        try:
+            parse_scenario(data, source="empty.yaml")
+        except ScenarioError as exc:
+            assert want in str(exc)
+        else:  # pragma: no cover
+            raise AssertionError(f"{bad} was accepted")

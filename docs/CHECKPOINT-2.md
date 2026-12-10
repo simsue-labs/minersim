@@ -7,7 +7,7 @@ reproducible from a clean clone; nothing here is a projection.
 
 Since the first submission (2026-12-11), the repository moved:
 
-- **39 tests**, CI green on Python 3.10 and 3.12 (34 at submission).
+- **40 tests**, CI green on Python 3.10 and 3.12 (34 at submission).
 - **A plugin protocol**: a subnet team points a scenario at its own `consensus(stakes, answers)`
   function (`docs/PLUGINS.md`), so MinerSim tests *their* mechanism, not only our four built-ins.
   The loader refuses six kinds of broken plugin with a message that names the file and the reason.
@@ -23,7 +23,7 @@ Reproduce (about a minute):
 git clone https://github.com/simsue-labs/minersim && cd minersim
 python3 -m pip install -e ".[dev]"
 minersim compare sybil      # the four-mechanism table
-python -m pytest -q         # 39 passed
+python -m pytest -q         # 40 passed
 ```
 
 Working demo (3 min): https://youtu.be/Nc5eCQmniBc · 48-second clip:

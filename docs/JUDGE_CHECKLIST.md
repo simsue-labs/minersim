@@ -55,7 +55,7 @@ workflow snippet.
 
 ```bash
 pip install -e ".[dev]"   # pytest is the only extra; plain . installs just the runner
-python -m pytest -q       # 39 passed
+python -m pytest -q       # 40 passed
 ```
 
 They cover validator maths, the scenario loader (including rejected inputs), the HTTP transport,

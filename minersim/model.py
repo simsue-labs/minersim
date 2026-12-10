@@ -121,6 +121,10 @@ class Scenario:
             raise ValueError("scenario has no miners")
         if self.protocol == "plugin" and not self.plugin:
             raise ValueError("protocol 'plugin' needs a 'plugin:' path")
+        if self.rounds < 1:
+            raise ValueError("scenario needs at least one round")
+        if self.questions_per_round < 1:
+            raise ValueError("scenario needs at least one question per round")
         uids = [m.uid for m in self.miners]
         if len(set(uids)) != len(uids):
             raise ValueError("duplicate uid in scenario")
