@@ -1,23 +1,20 @@
-.PHONY: install test demo compare serve clean
+# The two commands a reviewer needs; both run offline (no chain, no stake).
+PYTHON ?= python
 
-install:
-	python3 -m pip install -e ".[dev]"
+.PHONY: help test compare demo
+
+help:
+	@echo "make test     - the test suite"
+	@echo "make compare  - run the sybil scenario under four mechanisms (prints the table in the README)"
+	@echo "make demo     - the commands the 3-minute demo video runs"
 
 test:
-	python3 -m pytest -q
-
-demo:
-	@mkdir -p reports
-	@for s in sybil weight_copying lazy_miner latency_spike churn poisoned_data; do \
-		python3 -m minersim run $$s --out reports; echo; \
-	done
+	$(PYTHON) -m pytest -q
 
 compare:
-	python3 -m minersim compare sybil --out reports
-	python3 -m minersim compare weight_copying --out reports
+	$(PYTHON) -m minersim.cli compare sybil --out reports
 
-serve:
-	python3 -m minersim serve latency_spike
-
-clean:
-	rm -rf reports .pytest_cache **/__pycache__
+demo:
+	@echo "pip install -e ."
+	@echo "$(PYTHON) -m minersim.cli run sybil --out reports"
+	@echo "open reports/sybil.html"
