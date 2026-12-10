@@ -9,7 +9,7 @@ protocol `yuma` · transport `inproc` · seed 21 · 6 rounds × 16 queries
 | consensus error | 0.425 |
 | failure rate | 0.0% |
 | p95 latency | 5 ms |
-| throughput | 114240 q/s |
+| throughput | 111226 q/s |
 
 | expectation | measured | bound | result |
 |---|---|---|---|

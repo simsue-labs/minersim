@@ -144,6 +144,10 @@ and the per-miner table. `reports/<scenario>.json` is the same data for dashboar
   real mechanism behind `Validator`.
 - A sybil ring spread over many UIDs defeats a per-UID stake cap (`stake_capped` fixes the
   three-UID case above, not 30 UIDs at 2% each). That limit is measured, not hidden.
+- **The seed feeds one random stream in the order miners are listed**, so reordering the same
+  miners in a scenario changes which draws each one gets (measured 2026-12-11: same ten miners,
+  shuffled, moved `consensus_error` from 0.4247 to 0.4263). Keep the miner order stable when you
+  compare two runs; a per-miner seed is the fix if order-invariance is needed.
 
 ## Layout
 

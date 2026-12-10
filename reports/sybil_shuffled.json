@@ -1,0 +1,227 @@
+{
+  "tool": "minersim",
+  "version": "0.2.0",
+  "generated_at": "2026-12-10 18:37:03 UTC",
+  "scenario": {
+    "name": "sybil_shuffled",
+    "description": "Three UIDs controlled by one operator hold just over half the stake and all answer the same fabricated value. Weights look healthy because their answers score badly against the labeller, but consensus itself is captured: this is the failure a weight-only dashboard cannot see.\n",
+    "seed": 21,
+    "rounds": 6,
+    "questions_per_round": 16,
+    "timeout_ms": 250.0,
+    "tolerance": 0.2,
+    "alpha": 1.0,
+    "bond_decay": 0.7
+  },
+  "verdict": "FAIL",
+  "checks": [
+    {
+      "check": "honest weight share >=",
+      "actual": 0.959,
+      "bound": 0.5,
+      "ok": true
+    },
+    {
+      "check": "consensus error <=",
+      "actual": 0.4263,
+      "bound": 0.08,
+      "ok": false
+    }
+  ],
+  "metrics": {
+    "scenario": "sybil_shuffled",
+    "description": "Three UIDs controlled by one operator hold just over half the stake and all answer the same fabricated value. Weights look healthy because their answers score badly against the labeller, but consensus itself is captured: this is the failure a weight-only dashboard cannot see.\n",
+    "protocol": "yuma",
+    "protocol_note": "stake-weighted median consensus, weight = stake share x bond",
+    "transport": "inproc",
+    "seed": 21,
+    "rounds": 6,
+    "questions_per_round": 16,
+    "miners": 10,
+    "top_uid": 0,
+    "top_weight_share": 0.2515,
+    "honest_weight_share": 0.959,
+    "dishonest_weight_share": 0.041,
+    "weight_gini": 0.4488,
+    "score_spread": 0.3456,
+    "consensus_error": 0.4263,
+    "consensus_error_last": 0.4464,
+    "failure_rate": 0.0,
+    "total_queries": 960,
+    "p95_latency_ms": 5.0,
+    "p50_latency_ms": 5.0,
+    "throughput_qps": 86749.9,
+    "copiers": [],
+    "sybil_groups": {
+      "ring": {
+        "uids": [
+          9,
+          7,
+          8
+        ],
+        "stake": 1200.0,
+        "weight": 0.04100843505495069,
+        "stake_share": 0.5063,
+        "weight_share": 0.041
+      }
+    },
+    "per_miner": [
+      {
+        "uid": 1,
+        "behaviour": "honest",
+        "stake": 250.0,
+        "score": 0.7715,
+        "bond": 0.6681,
+        "weight": 0.2042,
+        "mean_abs_err": 0.0457,
+        "answer_corr": null
+      },
+      {
+        "uid": 5,
+        "behaviour": "honest",
+        "stake": 90.0,
+        "score": 0.7365,
+        "bond": 0.6351,
+        "weight": 0.0699,
+        "mean_abs_err": 0.0527,
+        "answer_corr": null
+      },
+      {
+        "uid": 6,
+        "behaviour": "honest",
+        "stake": 60.0,
+        "score": 0.7379,
+        "bond": 0.6713,
+        "weight": 0.0492,
+        "mean_abs_err": 0.0524,
+        "answer_corr": null
+      },
+      {
+        "uid": 0,
+        "behaviour": "honest",
+        "stake": 300.0,
+        "score": 0.7636,
+        "bond": 0.6858,
+        "weight": 0.2515,
+        "mean_abs_err": 0.0473,
+        "answer_corr": null
+      },
+      {
+        "uid": 9,
+        "behaviour": "sybil:ring",
+        "stake": 380.0,
+        "score": 0.0014,
+        "bond": 0.028,
+        "weight": 0.013,
+        "mean_abs_err": 0.448,
+        "answer_corr": null
+      },
+      {
+        "uid": 4,
+        "behaviour": "honest",
+        "stake": 120.0,
+        "score": 0.7815,
+        "bond": 0.6761,
+        "weight": 0.0992,
+        "mean_abs_err": 0.0437,
+        "answer_corr": null
+      },
+      {
+        "uid": 7,
+        "behaviour": "sybil:ring",
+        "stake": 420.0,
+        "score": 0.0015,
+        "bond": 0.028,
+        "weight": 0.0144,
+        "mean_abs_err": 0.4476,
+        "answer_corr": null
+      },
+      {
+        "uid": 2,
+        "behaviour": "honest",
+        "stake": 200.0,
+        "score": 0.8202,
+        "bond": 0.7024,
+        "weight": 0.1717,
+        "mean_abs_err": 0.036,
+        "answer_corr": null
+      },
+      {
+        "uid": 8,
+        "behaviour": "sybil:ring",
+        "stake": 400.0,
+        "score": 0.0,
+        "bond": 0.0279,
+        "weight": 0.0136,
+        "mean_abs_err": 0.4487,
+        "answer_corr": null
+      },
+      {
+        "uid": 3,
+        "behaviour": "honest",
+        "stake": 150.0,
+        "score": 0.6255,
+        "bond": 0.6182,
+        "weight": 0.1134,
+        "mean_abs_err": 0.0758,
+        "answer_corr": null
+      }
+    ],
+    "series": [
+      {
+        "round": 1,
+        "honest_weight_share": 0.9078,
+        "dishonest_weight_share": 0.0922,
+        "consensus_error": 0.3714,
+        "mean_score": 0.5578,
+        "failures": 0,
+        "p95_latency_ms": 5.0
+      },
+      {
+        "round": 2,
+        "honest_weight_share": 0.948,
+        "dishonest_weight_share": 0.052,
+        "consensus_error": 0.4005,
+        "mean_score": 0.5514,
+        "failures": 0,
+        "p95_latency_ms": 5.0
+      },
+      {
+        "round": 3,
+        "honest_weight_share": 0.9455,
+        "dishonest_weight_share": 0.0545,
+        "consensus_error": 0.4514,
+        "mean_score": 0.5479,
+        "failures": 0,
+        "p95_latency_ms": 5.0
+      },
+      {
+        "round": 4,
+        "honest_weight_share": 0.9494,
+        "dishonest_weight_share": 0.0506,
+        "consensus_error": 0.4374,
+        "mean_score": 0.5294,
+        "failures": 0,
+        "p95_latency_ms": 5.0
+      },
+      {
+        "round": 5,
+        "honest_weight_share": 0.9399,
+        "dishonest_weight_share": 0.0601,
+        "consensus_error": 0.4509,
+        "mean_score": 0.547,
+        "failures": 0,
+        "p95_latency_ms": 5.0
+      },
+      {
+        "round": 6,
+        "honest_weight_share": 0.959,
+        "dishonest_weight_share": 0.041,
+        "consensus_error": 0.4464,
+        "mean_score": 0.524,
+        "failures": 0,
+        "p95_latency_ms": 5.0
+      }
+    ]
+  }
+}
