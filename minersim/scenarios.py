@@ -127,7 +127,15 @@ def parse_scenario(data: dict, source: str = "<dict>") -> Scenario:
     if sum(m.stake for m in miners) <= 0:
         raise ScenarioError(f"{source}: total stake must be greater than zero")
 
-    expect = Expectations(**(data.get("expect") or {}))
+    try:
+        expect = Expectations(**(data.get("expect") or {}))
+    except TypeError as exc:
+        raise ScenarioError(f"{source}.expect: {exc}") from exc
+    for name, value in expect.as_dict().items():
+        if value < 0:
+            raise ScenarioError(f"{source}.expect: {name} must not be negative")
+        if name != "max_latency_p95_ms" and value > 1:
+            raise ScenarioError(f"{source}.expect: {name} must be at most 1")
 
     try:
         return Scenario(

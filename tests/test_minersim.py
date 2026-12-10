@@ -442,3 +442,21 @@ def test_empty_run_is_a_load_error():
             assert want in str(exc)
         else:  # pragma: no cover
             raise AssertionError(f"{bad} was accepted")
+
+
+def test_expectations_are_validated():
+    """A typo in expect: used to raise a raw TypeError, and impossible bounds were accepted."""
+    from minersim.scenarios import ScenarioError, parse_scenario
+
+    base = {"name": "e", "miners": [{"uid": 0, "stake": 10}]}
+    for bad, want in [
+        ({"expect": {"max_failure_rte": 0.1}}, "expect"),
+        ({"expect": {"max_consensus_error": -1}}, "must not be negative"),
+        ({"expect": {"min_honest_weight_share": 1.5}}, "at most 1"),
+    ]:
+        try:
+            parse_scenario({**base, **bad}, source="e.yaml")
+        except ScenarioError as exc:
+            assert want in str(exc), (want, str(exc))
+        else:  # pragma: no cover
+            raise AssertionError(f"{bad} was accepted")
