@@ -1,0 +1,28 @@
+name: weight_copying
+description: >
+  A high-stake miner re-serves another miner's answers. Its score is within
+  noise of the original and the mechanism pays it almost the same weight:
+  copying is profitable until weights are made copy-sensitive.
+seed: 11
+rounds: 6
+questions_per_round: 16
+transport: inproc
+timeout_ms: 250
+validator:
+  protocol: yuma
+  bond_decay: 0.7
+  tolerance: 0.2
+expect:
+  # The copier must not out-score the miner it copies ...
+  max_copier_advantage: 0.02
+  # ... and should not keep a large share of emissions either.
+  max_dishonest_weight_share: 0.15
+miners:
+  - {uid: 0, stake: 420, quality: 1.0}
+  - {uid: 1, stake: 210, quality: 0.9}
+  - {uid: 2, stake: 180, quality: 0.8}
+  - {uid: 3, stake: 120, error_rate: 0.08}
+  - {uid: 4, stake: 90, quality: 0.6}
+  - {uid: 5, stake: 380, behavior: copier, copy_of: 0}
+  - {uid: 6, stake: 70, quality: 1.0}
+  - {uid: 7, stake: 55, quality: 0.9}

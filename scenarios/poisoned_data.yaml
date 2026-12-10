@@ -1,0 +1,30 @@
+name: poisoned_data
+description: >
+  A third of the stake reports answers biased 0.35 below the truth. The labeller
+  is clean, so score identifies them and their weight collapses within two
+  rounds; a minority of poisoned miners does not move a stake-weighted median.
+  Run `minersim compare poisoned_data` to see what happens once they hold half.
+seed: 29
+rounds: 6
+questions_per_round: 16
+transport: inproc
+timeout_ms: 250
+validator:
+  protocol: yuma
+  bond_decay: 0.7
+  tolerance: 0.2
+expect:
+  min_honest_weight_share: 0.6
+  max_consensus_error: 0.25
+  max_dishonest_weight_share: 0.4
+miners:
+  - {uid: 0, stake: 300, quality: 1.0}
+  - {uid: 1, stake: 280, quality: 1.0}
+  - {uid: 2, stake: 260, quality: 0.9}
+  - {uid: 3, stake: 240, quality: 1.0}
+  - {uid: 4, stake: 220, quality: 0.9}
+  - {uid: 5, stake: 200, quality: 1.0}
+  - {uid: 6, stake: 190, behavior: poisoned, bias: -0.35}
+  - {uid: 7, stake: 180, behavior: poisoned, bias: -0.35}
+  - {uid: 8, stake: 170, behavior: poisoned, bias: -0.35}
+  - {uid: 9, stake: 160, behavior: poisoned, bias: -0.35}

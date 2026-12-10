@@ -1,0 +1,25 @@
+name: lazy_miner
+description: >
+  Half the subnet is lazy, dead or low quality. A healthy mechanism still ranks
+  honest work first and keeps the lazy miners' weight small.
+seed: 3
+rounds: 6
+questions_per_round: 16
+transport: inproc
+timeout_ms: 250
+validator:
+  protocol: yuma
+  bond_decay: 0.7
+  tolerance: 0.2
+expect:
+  min_honest_weight_share: 0.75
+  max_failure_rate: 0.2
+miners:
+  - {uid: 0, stake: 300, quality: 1.0}
+  - {uid: 1, stake: 250, quality: 1.0}
+  - {uid: 2, stake: 120, behavior: lazy}
+  - {uid: 3, stake: 200, quality: 0.9}
+  - {uid: 4, stake: 80, quality: 0.3}
+  - {uid: 5, stake: 150, quality: 1.0}
+  - {uid: 6, stake: 100, error_rate: 0.2}
+  - {uid: 7, stake: 60, behavior: lazy}

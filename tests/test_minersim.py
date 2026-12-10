@@ -1,0 +1,286 @@
+"""MinerSim test suite: model, transports, validator, scenarios, reports, CLI.
+
+Run with `python3 -m pytest -q` from the repository root.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from minersim.axon import HttpTransport, InprocTransport
+from minersim.cli import main as cli_main
+from minersim.model import AnswerEngine, gini
+from minersim.report import check_expectations, verdict
+from minersim.runner import compare, run_scenario
+from minersim.scenarios import (
+    ScenarioError,
+    builtin_paths,
+    load_scenario,
+    parse_scenario,
+    resolve,
+)
+from minersim.validator import PROTOCOLS, Validator
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def builtin(name: str):
+    return load_scenario(ROOT / "scenarios" / f"{name}.yaml")
+
+
+def spec(**over):
+    base = {
+        "name": "test",
+        "seed": 1,
+        "rounds": 3,
+        "questions_per_round": 8,
+        "transport": "inproc",
+        "validator": {"protocol": "yuma", "bond_decay": 0.7, "tolerance": 0.2},
+        "miners": [
+            {"uid": 0, "stake": 400, "quality": 1.0},
+            {"uid": 1, "stake": 300, "quality": 1.0},
+            {"uid": 2, "stake": 200, "quality": 1.0},
+            {"uid": 3, "stake": 100, "quality": 1.0},
+        ],
+    }
+    base.update(over)
+    return parse_scenario(base)
+
+
+# -- metagraph / model -----------------------------------------------------
+
+
+def test_weights_sum_to_one():
+    results, _ = run_scenario(builtin("weight_copying"), 3)
+    for r in results:
+        assert abs(sum(r.weights.values()) - 1.0) < 1e-9
+
+
+def test_same_seed_same_scores():
+    a, _ = run_scenario(builtin("lazy_miner"), 4)
+    b, _ = run_scenario(builtin("lazy_miner"), 4)
+    assert a[-1].scores == b[-1].scores
+
+
+def test_different_seed_changes_scores():
+    a, _ = run_scenario(builtin("lazy_miner"), 3)
+    b, _ = run_scenario(builtin("lazy_miner").__class__(**{**builtin("lazy_miner").__dict__, "seed": 99}), 3)
+    assert a[-1].scores != b[-1].scores
+
+
+def test_answers_do_not_depend_on_call_order():
+    sc = builtin("weight_copying")
+    e1, e2 = AnswerEngine(sc), AnswerEngine(sc)
+    forward = [e1.answer(uid, 1, 0, 0.53).value for uid in range(8)]
+    backward = [e2.answer(uid, 1, 0, 0.53).value for uid in range(7, -1, -1)][::-1]
+    assert forward == backward
+
+
+def test_gini_bounds():
+    assert gini([1, 1, 1, 1]) == pytest.approx(0.0, abs=1e-9)
+    assert gini([1, 0, 0, 0]) > 0.7
+
+
+# -- behaviours ------------------------------------------------------------
+
+
+def test_copier_matches_its_source():
+    results, m = run_scenario(builtin("weight_copying"), 6)
+    copier = next(c for c in m["copiers"] if c["uid"] == 5)
+    assert copier["score_gap"] < 0.02
+    assert copier["answer_corr"] > 0.95
+
+
+def test_copying_is_paid_by_plain_yuma():
+    _, m = run_scenario(builtin("weight_copying"), 6)
+    assert m["dishonest_weight_share"] > 0.15, "the finding: yuma pays the copier"
+
+
+def test_error_miner_scores_below_median():
+    sc = spec(miners=[
+        {"uid": 0, "stake": 300},
+        {"uid": 1, "stake": 300},
+        {"uid": 2, "stake": 300},
+        {"uid": 3, "stake": 300, "error_rate": 1.0},
+    ])
+    results, _ = run_scenario(sc, 3)
+    scores = results[-1].scores
+    assert scores[3] == 0.0
+    assert scores[0] > 0.5
+
+
+def test_late_miner_gets_nothing():
+    sc = spec(miners=[
+        {"uid": 0, "stake": 300},
+        {"uid": 1, "stake": 300},
+        {"uid": 2, "stake": 300, "latency_ms": 900},
+        {"uid": 3, "stake": 300},
+    ])
+    sc.timeout_ms = 250
+    results, _ = run_scenario(sc, 2)
+    assert results[-1].scores[2] == 0.0
+    assert results[-1].failures == 8
+
+
+def test_lazy_miner_scores_below_honest():
+    results, _ = run_scenario(builtin("lazy_miner"), 4)
+    last = results[-1].scores
+    assert last[2] < last[0]
+    assert last[7] < last[5]
+
+
+def test_churned_miner_leaves():
+    results, _ = run_scenario(builtin("churn"), 5)
+    assert results[2].scores[3] > 0
+    assert results[4].scores[3] == 0.0
+
+
+def test_sybil_group_captures_yuma_consensus():
+    _, m = run_scenario(builtin("sybil"), 6)
+    assert m["consensus_error"] > 0.3
+    assert m["honest_weight_share"] > 0.8  # weights look healthy: that is the trap
+
+
+# -- transports ------------------------------------------------------------
+
+
+def test_http_values_match_inproc():
+    sc = spec(transport="inproc")
+    with Validator(sc) as v:
+        a = v.run_round(1)
+    http_sc = spec(transport="http", base_port=18811, timeout_ms=800)
+    with Validator(http_sc) as v:
+        b = v.run_round(1)
+    assert a.scores == pytest.approx(b.scores, abs=1e-9)
+
+
+def test_http_transport_sees_dead_axon():
+    sc = spec(
+        transport="http",
+        base_port=18821,
+        timeout_ms=200,
+        miners=[
+            {"uid": 0, "stake": 300, "latency_ms": 10},
+            {"uid": 1, "stake": 300, "latency_ms": 900},
+        ],
+    )
+    with HttpTransport(sc) as t:
+        ok = t.query(0, 1, 0, 0.5)
+        late = t.query(1, 1, 0, 0.5)
+    assert ok.ok and ok.value is not None
+    assert not late.ok and late.error == "timeout"
+
+
+def test_inproc_and_http_agree_on_timeouts():
+    sc = spec(
+        transport="inproc",
+        timeout_ms=200,
+        miners=[
+            {"uid": 0, "stake": 300, "latency_ms": 10},
+            {"uid": 1, "stake": 300, "latency_ms": 900},
+        ],
+    )
+    with InprocTransport(sc) as t:
+        assert t.query(1, 1, 0, 0.5).error == "timeout"
+
+
+# -- scenarios / schema ----------------------------------------------------
+
+
+def test_all_builtin_scenarios_parse():
+    paths = builtin_paths()
+    assert len(paths) >= 6
+    for p in paths:
+        sc = load_scenario(p)
+        assert sc.miners and sc.name
+
+
+def test_resolve_by_name():
+    assert resolve("sybil").name == "sybil.yaml"
+
+
+def test_unknown_behavior_rejected():
+    with pytest.raises(ScenarioError):
+        parse_scenario({"name": "x", "miners": [{"uid": 0, "behavior": "wizard"}]})
+
+
+def test_unknown_key_rejected():
+    with pytest.raises(ScenarioError):
+        parse_scenario({"name": "x", "nonsense": 1, "miners": [{"uid": 0}]})
+
+
+def test_copy_cycle_rejected():
+    with pytest.raises(ScenarioError):
+        parse_scenario({
+            "name": "x",
+            "miners": [
+                {"uid": 0, "behavior": "copier", "copy_of": 1},
+                {"uid": 1, "behavior": "copier", "copy_of": 0},
+            ],
+        })
+
+
+def test_sybil_needs_group():
+    with pytest.raises(ScenarioError):
+        parse_scenario({"name": "x", "miners": [{"uid": 0, "behavior": "sybil"}]})
+
+
+def test_duplicate_uid_rejected():
+    with pytest.raises(ScenarioError):
+        parse_scenario({"name": "x", "miners": [{"uid": 0}, {"uid": 0}]})
+
+
+# -- reports / expectations ------------------------------------------------
+
+
+def test_report_files_written(tmp_path):
+    assert cli_main(["run", str(ROOT / "scenarios" / "weight_copying.yaml"),
+                     "--rounds", "2", "--out", str(tmp_path), "--quiet"]) == 0
+    data = json.loads((tmp_path / "weight_copying.json").read_text())
+    assert data["metrics"]["scenario"] == "weight_copying"
+    assert data["checks"] and data["checks"][0]["ok"] is False
+    html = (tmp_path / "weight_copying.html").read_text()
+    assert "MinerSim report" in html and "<svg" in html
+    assert (tmp_path / "weight_copying.md").exists()
+
+
+def test_expectations_fail_and_strict_exit(tmp_path):
+    code = cli_main(["run", "sybil", "--rounds", "2", "--out", str(tmp_path),
+                     "--strict", "--quiet"])
+    assert code == 1
+
+
+def test_expectations_pass_when_met():
+    _, m = run_scenario(builtin("lazy_miner"), 4)
+    checks = check_expectations(m, builtin("lazy_miner").expect)
+    assert verdict(checks) == "PASS"
+
+
+def test_consensus_error_check_flags_sybil():
+    _, m = run_scenario(builtin("sybil"), 4)
+    checks = check_expectations(m, builtin("sybil").expect)
+    assert verdict(checks) == "FAIL"
+
+
+# -- compare ---------------------------------------------------------------
+
+
+def test_compare_covers_every_protocol():
+    result = compare(builtin("sybil"))
+    assert [r["protocol"] for r in result["rows"]] == list(PROTOCOLS)
+
+
+def test_stake_cap_recovers_consensus_under_sybil():
+    result = compare(builtin("sybil"), ["yuma", "stake_capped"])
+    yuma, capped = result["rows"]
+    assert yuma["consensus_error"] > 0.3
+    assert capped["consensus_error"] < 0.1
+
+
+def test_cli_list_json(capsys):
+    assert cli_main(["list", "--json"]) == 0
+    rows = json.loads(capsys.readouterr().out)
+    assert any(r.get("name") == "sybil" for r in rows)

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MinerSim — churn</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--line:#1e2832;--fg:#e6edf3;--muted:#8b98a8}
+*{box-sizing:border-box}
+body{margin:0;padding:40px 28px 64px;background:var(--bg);color:var(--fg);
+ font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:28px;margin:0 0 2px;letter-spacing:-.02em}
+h2{font-size:16px;margin:34px 0 10px;color:#5ee7a8;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+.sub{color:var(--muted);font-size:13px}
+.sub code{color:#cbd5e1}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:13px;
+ letter-spacing:.06em;border:1px solid #5ee7a8;color:#5ee7a8;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin-top:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi-v{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums}
+.kpi-l{font-size:12px;margin-top:2px}
+.kpi-h{font-size:11px;color:var(--muted);margin-top:3px}
+table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:none}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.legend{font-size:12px;color:var(--muted);margin-top:6px}
+.legend span{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 5px 0 12px;vertical-align:middle}
+details{margin-top:28px;color:var(--muted);font-size:12px}
+pre{background:#0e141c;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font-size:12px}
+footer{margin-top:36px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+
+<h1>MinerSim report</h1>
+<div class="sub"><code>churn</code> · 8 rounds × 12 queries · 9 miners ·
+ protocol <code>yuma</code> · transport <code>inproc</code> · seed <code>17</code><br>
+ stake-weighted median consensus, weight = stake share x bond</div>
+<div class="pill">PASS</div>
+
+<div class="grid">
+ <div class="kpi"><div class="kpi-v" style="color:#5ee7a8">95.1%</div><div class="kpi-l">honest weight</div><div class="kpi-h">weight held by miners not flagged adversarial</div></div>
+ <div class="kpi"><div class="kpi-v" style="color:#e6edf3">4.9%</div><div class="kpi-l">dishonest weight</div><div class="kpi-h">copiers · sybils · lazy · poisoned</div></div>
+ <div class="kpi"><div class="kpi-v" style="color:#e6edf3">0.025</div><div class="kpi-l">consensus error</div><div class="kpi-h">mean |consensus − truth| per query</div></div>
+ <div class="kpi"><div class="kpi-v" style="color:#e6edf3">250 ms</div><div class="kpi-l">p95 latency</div><div class="kpi-h">timeout 250 ms</div></div>
+ <div class="kpi"><div class="kpi-v" style="color:#e6edf3">13.9%</div><div class="kpi-l">failure rate</div><div class="kpi-h">864 queries issued</div></div>
+ <div class="kpi"><div class="kpi-v" style="color:#e6edf3">143261 q/s</div><div class="kpi-l">throughput</div><div class="kpi-h">measured across the run</div></div>
+</div>
+
+<h2>Expectations</h2>
+<table><tr><th>bound</th><th>measured</th><th>threshold</th><th>result</th></tr><tr><td>honest weight share &gt;=</td><td class="mono">0.9506</td><td class="mono">0.8</td><td style="color:#5ee7a8">PASS</td></tr><tr><td>failure rate &lt;=</td><td class="mono">0.1389</td><td class="mono">0.3</td><td style="color:#5ee7a8">PASS</td></tr></table>
+
+<h2>Weight distribution</h2>
+<div class="card"><svg viewBox="0 0 640 240" width="100%" role="img"><g transform="translate(0,0)"><text x="0" y="14" fill="#8b98a8" font-size="12" font-family="ui-monospace,monospace">uid 0 · honest</text><rect x="170" y="2" width="430.0" height="16" rx="3" fill="#5ee7a8" opacity="0.9"/><text x="606.0" y="15" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace">0.246</text></g><g transform="translate(0,26)"><text x="0" y="14" fill="#8b98a8" font-size="12" font-family="ui-monospace,monospace">uid 1 · honest</text><rect x="170" y="2" width="345.7" height="16" rx="3" fill="#5ee7a8" opacity="0.9"/><text x="521.7" y="15" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace">0.198</text></g><g transform="translate(0,52)"><text x="0" y="14" fill="#8b98a8" font-size="12" font-family="ui-monospace,monospace">uid 2 · honest</text><rect x="170" y="2" width="316.2" height="16" rx="3" fill="#5ee7a8" opacity="0.9"/><text x="492.2" y="15" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace">0.181</text></g><g transform="translate(0,78)"><text x="0" y="14" fill="#8b98a8" font-size="12" font-family="ui-monospace,monospace">uid 5 · honest</text><rect x="170" y="2" width="219.5" height="16" rx="3" fill="#5ee7a8" opacity="0.9"/><text x="395.5" y="15" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace">0.126</text></g><g transform="translate(0,104)"><text x="0" y="14" fill="#8b98a8" font-size="12" font-family="ui-monospace,monospace">uid 6 · honest</text><rect x="170" y="2" width="181.2" height="16" rx="3" fill="#5ee7a8" opacity="0.9"/><text x="357.2" y="15" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace">0.104</text></g><g transform="translate(0,130)"><text x="0" y="14" fill="#8b98a8" font-size="12" font-family="ui-monospace,monospace">uid 8 · honest</text><rect x="170" y="2" width="135.8" height="16" rx="3" fill="#5ee7a8" opacity="0.9"/><text x="311.8" y="15" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace">0.078</text></g><g transform="translate(0,156)"><text x="0" y="14" fill="#8b98a8" font-size="12" font-family="ui-monospace,monospace">uid 7 · lazy</text><rect x="170" y="2" width="86.2" height="16" rx="3" fill="#f87171" opacity="0.9"/><text x="262.2" y="15" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace">0.049</text></g><g transform="translate(0,182)"><text x="0" y="14" fill="#8b98a8" font-size="12" font-family="ui-monospace,monospace">uid 3 · honest</text><rect x="170" y="2" width="15.9" height="16" rx="3" fill="#5ee7a8" opacity="0.9"/><text x="191.9" y="15" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace">0.009</text></g><g transform="translate(0,208)"><text x="0" y="14" fill="#8b98a8" font-size="12" font-family="ui-monospace,monospace">uid 4 · honest</text><rect x="170" y="2" width="15.4" height="16" rx="3" fill="#5ee7a8" opacity="0.9"/><text x="191.4" y="15" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace">0.009</text></g></svg>
+<div class="legend"><span style="background:#5ee7a8"></span>honest<span style="background:#f87171"></span>adversarial</div></div>
+
+<div class="two" style="margin-top:16px">
+ <div class="card"><div class="kpi-l">honest vs adversarial weight, per round</div><svg viewBox="0 0 640 180" width="100%" role="img"><line x1="34" y1="10" x2="34" y2="156" stroke="#263243"/><line x1="34" y1="156" x2="630" y2="156" stroke="#263243"/><text x="2" y="20" fill="#8b98a8" font-size="10">1.0</text><text x="2" y="156" fill="#8b98a8" font-size="10">0</text><polyline points="34.0,13.3 119.1,14.8 204.3,15.4 289.4,16.7 374.6,16.0 459.7,16.3 544.9,17.1 630.0,17.2" fill="none" stroke="#5ee7a8" stroke-width="2.5" stroke-linejoin="round"/><circle cx="34.0" cy="13.3" r="2.5" fill="#5ee7a8"/><circle cx="119.1" cy="14.8" r="2.5" fill="#5ee7a8"/><circle cx="204.3" cy="15.4" r="2.5" fill="#5ee7a8"/><circle cx="289.4" cy="16.7" r="2.5" fill="#5ee7a8"/><circle cx="374.6" cy="16.0" r="2.5" fill="#5ee7a8"/><circle cx="459.7" cy="16.3" r="2.5" fill="#5ee7a8"/><circle cx="544.9" cy="17.1" r="2.5" fill="#5ee7a8"/><circle cx="630.0" cy="17.2" r="2.5" fill="#5ee7a8"/><polyline points="34.0,152.7 119.1,151.2 204.3,150.6 289.4,149.3 374.6,150.0 459.7,149.7 544.9,148.9 630.0,148.8" fill="none" stroke="#f87171" stroke-width="2.5" stroke-linejoin="round"/><circle cx="34.0" cy="152.7" r="2.5" fill="#f87171"/><circle cx="119.1" cy="151.2" r="2.5" fill="#f87171"/><circle cx="204.3" cy="150.6" r="2.5" fill="#f87171"/><circle cx="289.4" cy="149.3" r="2.5" fill="#f87171"/><circle cx="374.6" cy="150.0" r="2.5" fill="#f87171"/><circle cx="459.7" cy="149.7" r="2.5" fill="#f87171"/><circle cx="544.9" cy="148.9" r="2.5" fill="#f87171"/><circle cx="630.0" cy="148.8" r="2.5" fill="#f87171"/><text x="34.0" y="174" fill="#8b98a8" font-size="10" text-anchor="middle">1</text><text x="119.1" y="174" fill="#8b98a8" font-size="10" text-anchor="middle">2</text><text x="204.3" y="174" fill="#8b98a8" font-size="10" text-anchor="middle">3</text><text x="289.4" y="174" fill="#8b98a8" font-size="10" text-anchor="middle">4</text><text x="374.6" y="174" fill="#8b98a8" font-size="10" text-anchor="middle">5</text><text x="459.7" y="174" fill="#8b98a8" font-size="10" text-anchor="middle">6</text><text x="544.9" y="174" fill="#8b98a8" font-size="10" text-anchor="middle">7</text><text x="630.0" y="174" fill="#8b98a8" font-size="10" text-anchor="middle">8</text></svg>
+  <div class="legend"><span style="background:#5ee7a8"></span>honest<span style="background:#f87171"></span>adversarial</div></div>
+ <div class="card"><div class="kpi-l">consensus error, per round</div><svg viewBox="0 0 640 180" width="100%" role="img"><line x1="34" y1="10" x2="34" y2="156" stroke="#263243"/><line x1="34" y1="156" x2="630" y2="156" stroke="#263243"/><text x="2" y="20" fill="#8b98a8" font-size="10">1.0</text><text x="2" y="156" fill="#8b98a8" font-size="10">0</text><polyline points="34.0,152.4 119.1,152.6 204.3,153.5 289.4,151.1 374.6,152.4 459.7,151.5 544.9,152.1 630.0,153.4" fill="none" stroke="#f2b45c" stroke-width="2.5" stroke-linejoin="round"/><circle cx="34.0" cy="152.4" r="2.5" fill="#f2b45c"/><circle cx="119.1" cy="152.6" r="2.5" fill="#f2b45c"/><circle cx="204.3" cy="153.5" r="2.5" fill="#f2b45c"/><circle cx="289.4" cy="151.1" r="2.5" fill="#f2b45c"/><circle cx="374.6" cy="152.4" r="2.5" fill="#f2b45c"/><circle cx="459.7" cy="151.5" r="2.5" fill="#f2b45c"/><circle cx="544.9" cy="152.1" r="2.5" fill="#f2b45c"/><circle cx="630.0" cy="153.4" r="2.5" fill="#f2b45c"/><text x="34.0" y="174" fill="#8b98a8" font-size="10" text-anchor="middle">1</text><text x="119.1" y="174" fill="#8b98a8" font-size="10" text-anchor="middle">2</text><text x="204.3" y="174" fill="#8b98a8" font-size="10" text-anchor="middle">3</text><text x="289.4" y="174" fill="#8b98a8" font-size="10" text-anchor="middle">4</text><text x="374.6" y="174" fill="#8b98a8" font-size="10" text-anchor="middle">5</text><text x="459.7" y="174" fill="#8b98a8" font-size="10" text-anchor="middle">6</text><text x="544.9" y="174" fill="#8b98a8" font-size="10" text-anchor="middle">7</text><text x="630.0" y="174" fill="#8b98a8" font-size="10" text-anchor="middle">8</text></svg>
+  <div class="legend"><span style="background:#f2b45c"></span>|consensus − truth|</div></div>
+</div>
+
+<h2>Copier vs source</h2>
+<table><tr><th>copier</th><th>copies</th><th>score</th><th>source score</th><th>score gap</th><th>weight</th><th>source weight</th><th>answer corr</th></tr><tr><td colspan="7" class="muted">no copiers in this scenario</td></tr></table>
+<div class="legend">A score gap near zero means the mechanism pays a copier like the miner it copies. Correlation near 1.0 is the answer-level fingerprint.</div>
+
+<h2>Sybil groups</h2>
+<table><tr><th>group</th><th>uids</th><th>stake share</th><th>weight share</th></tr><tr><td colspan="4" class="muted">no sybil group in this scenario</td></tr></table>
+
+<h2>Per-miner (last round)</h2>
+<table><tr><th>uid</th><th>behaviour</th><th>stake</th><th>score</th><th>bond</th><th>weight</th><th>answer corr</th></tr><tr><td class="mono">0</td><td>honest</td><td class="mono">320.0</td><td class="mono">0.8106</td><td class="mono">0.7657</td><td class="mono">0.2463</td><td class="mono">–</td></tr><tr><td class="mono">1</td><td>honest</td><td class="mono">280.0</td><td class="mono">0.6962</td><td class="mono">0.7035</td><td class="mono">0.198</td><td class="mono">–</td></tr><tr><td class="mono">2</td><td>honest</td><td class="mono">240.0</td><td class="mono">0.8214</td><td class="mono">0.7504</td><td class="mono">0.1811</td><td class="mono">–</td></tr><tr><td class="mono">5</td><td>honest</td><td class="mono">160.0</td><td class="mono">0.8518</td><td class="mono">0.7818</td><td class="mono">0.1257</td><td class="mono">–</td></tr><tr><td class="mono">6</td><td>honest</td><td class="mono">140.0</td><td class="mono">0.7972</td><td class="mono">0.7374</td><td class="mono">0.1038</td><td class="mono">–</td></tr><tr><td class="mono">8</td><td>honest</td><td class="mono">100.0</td><td class="mono">0.8329</td><td class="mono">0.7743</td><td class="mono">0.0778</td><td class="mono">–</td></tr><tr><td class="mono">7</td><td>lazy</td><td class="mono">120.0</td><td class="mono">0.4335</td><td class="mono">0.4092</td><td class="mono">0.0494</td><td class="mono">–</td></tr><tr><td class="mono">3</td><td>honest</td><td class="mono">200.0</td><td class="mono">0.0</td><td class="mono">0.0453</td><td class="mono">0.0091</td><td class="mono">–</td></tr><tr><td class="mono">4</td><td>honest</td><td class="mono">180.0</td><td class="mono">0.0</td><td class="mono">0.0484</td><td class="mono">0.0088</td><td class="mono">–</td></tr></table>
+
+<details><summary>Reproduce</summary><pre>minersim run churn --rounds 8 --transport inproc --seed 17</pre></details>
+
+<footer>MinerSim simulates Yuma-style consensus; it is not the chain. Scoring compares each answer with the labeller's truth within a tolerance
+(0.2). Generated 2026-12-10 15:29:41 UTC · MIT · simsue-labs/minersim</footer>
+</div></body></html>

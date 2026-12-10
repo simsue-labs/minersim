@@ -1,0 +1,29 @@
+name: latency_spike
+description: >
+  Half the axons answer in 600 ms against a 250 ms deadline. The simulated
+  validator sees timeouts, not slow answers, and the report shows which miners
+  lose emissions because they were late rather than wrong.
+seed: 5
+rounds: 5
+questions_per_round: 12
+transport: http
+timeout_ms: 250
+base_port: 18200
+validator:
+  protocol: yuma
+  bond_decay: 0.7
+  tolerance: 0.2
+expect:
+  max_failure_rate: 0.55
+  max_latency_p95_ms: 600
+miners:
+  - {uid: 0, stake: 300, quality: 1.0, latency_ms: 20}
+  - {uid: 1, stake: 260, quality: 1.0, latency_ms: 20}
+  - {uid: 2, stake: 240, quality: 0.9, latency_ms: 20}
+  - {uid: 3, stake: 220, quality: 1.0, latency_ms: 20}
+  - {uid: 4, stake: 200, quality: 0.9, latency_ms: 20}
+  - {uid: 5, stake: 180, quality: 1.0, latency_ms: 600}
+  - {uid: 6, stake: 170, quality: 1.0, latency_ms: 600}
+  - {uid: 7, stake: 160, quality: 0.9, latency_ms: 600}
+  - {uid: 8, stake: 150, quality: 1.0, latency_ms: 600}
+  - {uid: 9, stake: 120, quality: 0.9, latency_ms: 600}

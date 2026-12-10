@@ -1,0 +1,151 @@
+# MinerSim
+
+**Reproducible local stress tests for Bittensor-style subnets — no chain, no stake, no testnet.**
+
+A subnet's incentive mechanism is code that decides who gets paid. Today the only way to learn
+whether it survives weight copying, a sybil ring, lazy miners or flaky axons is to deploy to
+testnet and watch. MinerSim runs that loop on your laptop in under a second: a mock metagraph,
+mock axons that speak real HTTP, a Yuma-style validator, a scenario file and a report you can
+read — or fail a pull request with.
+
+```console
+$ minersim run sybil
+MinerSim · sybil · yuma · inproc
+  rounds 6 × 16 queries × 10 miners
+  honest weight 95.9% | dishonest 4.1% | consensus err 0.425 | fail 0.0% | p95 5 ms | 114240 q/s
+  [PASS] honest weight share >= 0.9588 (bound 0.5)
+  [FAIL] consensus error <= 0.4247 (bound 0.08)
+  verdict FAIL
+  report reports/sybil.html
+```
+
+That `FAIL` is the point. The sybil ring's *weights* look healthy — their answers score badly
+against the labeller so they hold 4% of emissions — but they hold 51% of stake and answer the
+same fabricated value, so **consensus itself is captured**: 0.425 mean error against truth.
+A weight dashboard shows green. MinerSim shows the number that matters, then lets you try
+another mechanism on the same miners:
+
+```console
+$ minersim compare sybil
+protocol        honest  dishonest  cons.err     top   gini  copier gap
+----------------------------------------------------------------------
+yuma             95.9%       4.1%     0.425   25.1%  0.449           –
+trimmed          95.9%       4.1%     0.195   25.1%  0.449           –
+stake_capped     97.3%       2.7%     0.055   21.6%  0.440           –
+equal            98.2%       1.8%     0.035   14.8%  0.297           –
+```
+
+Same seed, same miners, same answers — only the mechanism changes. That is the comparison a
+subnet team cannot currently make before deploying.
+
+## Install
+
+```bash
+python3 -m pip install -e .          # PyYAML is the only dependency
+minersim list
+minersim run weight_copying
+```
+
+Or without installing: `python3 -m minersim run weight_copying`.
+
+## What it catches
+
+| scenario | what breaks | measured |
+|---|---|---|
+| `weight_copying` | a 380-stake miner re-serves a 420-stake miner's answers | copier scores **+0.001 vs its source** and keeps **25.9%** of emissions |
+| `sybil` | three UIDs, one operator, 51% of stake, one fabricated value | weights stay healthy (95.9% honest) while consensus error hits **0.425** |
+| `lazy_miner` | lazy, dead and low-quality miners mixed with honest ones | honest weight **91.5%**, failure rate 3.5% |
+| `latency_spike` | half the axons answer in 600 ms against a 250 ms deadline | **50%** of queries time out; the slow miners earn nothing |
+| `churn` | two miners leave after round 3 | bonds decay, honest weight holds at **95.1%**, inactive miners go to zero |
+| `poisoned_data` | 33% of stake reports answers biased 0.35 below truth | their weight collapses to **0.3%** in two rounds — a minority cannot move the median |
+
+Run all six: `make demo` (or `for s in $(ls scenarios | sed 's/.yaml//'); do minersim run $s; done`).
+
+## A scenario is a file
+
+```yaml
+name: weight_copying
+seed: 11                  # same seed -> same scores, round for round
+rounds: 6
+questions_per_round: 16
+transport: inproc         # or http: real sockets, real timeouts
+validator:
+  protocol: yuma
+  bond_decay: 0.7
+  tolerance: 0.2          # |error| at which an answer scores 0
+expect:                   # CI gate
+  max_copier_advantage: 0.02
+  max_dishonest_weight_share: 0.15
+miners:
+  - {uid: 0, stake: 420}
+  - {uid: 5, stake: 380, behavior: copier, copy_of: 0}
+```
+
+Behaviours: `honest`, `copier`, `sybil`, `lazy`, `slow`, `flaky`, `poisoned`, `churn`.
+Fields: `stake`, `quality`, `latency_ms`, `error_rate`, `copy_of`, `sybil_group`, `bias`,
+`fixed_value`, `leave_after`. Unknown keys are rejected — a typo in a scenario is an error,
+not a silently ignored knob. See [docs/SCENARIOS.md](docs/SCENARIOS.md).
+
+## The mock axon speaks HTTP
+
+`transport: http` starts one real HTTP server per miner on `127.0.0.1` and queries them in
+parallel with the scenario's deadline, exactly like a validator chaining `dendrite` calls.
+Latency, errors, dead processes and timeouts all arrive as transport failures:
+
+```console
+$ minersim serve latency_spike --port 18300
+mock axons for latency_spike: 10 miners
+  uid   0 honest         http://127.0.0.1:18300/query
+  uid   5 honest         http://127.0.0.1:18305/query
+  ...
+$ curl -s -X POST localhost:18305/query -d '{"round":1,"qid":0,"truth":0.5}'
+{"uid": 5, "error": "timeout", "latency_ms": 600.0}
+```
+
+Wire protocol and how to point your own validator at it: [docs/AXON.md](docs/AXON.md).
+
+## Use it as a gate
+
+```bash
+minersim run sybil --strict     # exits 1 when an expectation fails
+```
+
+```yaml
+# .github/workflows/ci.yml
+- run: pip install -e . && pytest -q
+- run: minersim run weight_copying --strict
+```
+
+`reports/<scenario>.html` is a single self-contained file (no JS, no CDN) with the verdict,
+weight distribution, per-round honest/adversarial share, consensus error, copier fingerprints
+and the per-miner table. `reports/<scenario>.json` is the same data for dashboards.
+
+## Limits, stated plainly
+
+- The validator is a **simulation** of Yuma-style consensus (stake-weighted median, bonds,
+  stake × bond weights), not the chain and not `btcli`. It is for comparing mechanisms, not
+  for predicting emission amounts.
+- Scoring compares each answer with a labeller's truth inside a tolerance. Real subnets
+  approximate truth; that difference is why `consensus_error` is reported separately.
+- No Bittensor SDK dependency, no wallet, no netuid. The HTTP adapter is the integration
+  point: a real validator can call the mock axons, or MinerSim's scenario model can wrap a
+  real mechanism behind `Validator`.
+- A sybil ring spread over many UIDs defeats a per-UID stake cap (`stake_capped` fixes the
+  three-UID case above, not 30 UIDs at 2% each). That limit is measured, not hidden.
+
+## Layout
+
+```
+minersim/
+  model.py       scenario model, deterministic behaviours, answer engine
+  axon.py        in-process and HTTP transports, mock axon server
+  validator.py   consensus protocols, scoring, bonds, weights, metrics
+  scenarios.py   YAML/JSON schema, validation, builtin resolution
+  report.py      JSON, single-file HTML (inline SVG), Markdown
+  runner.py      run + compare
+  cli.py         run · list · compare · serve · validate
+scenarios/       6 ready scenarios
+tests/           29 tests (model, transports, schema, reports, CLI, compare)
+```
+
+MIT · built for the 2026 Bittensor Global Hackathon, Track 2 (Tools and Infrastructure).

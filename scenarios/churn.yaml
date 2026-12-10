@@ -1,0 +1,26 @@
+name: churn
+description: >
+  Two miners leave after round 3. Their bonds decay and the remaining honest set
+  must keep most of the weight without a jump in score spread.
+seed: 17
+rounds: 8
+questions_per_round: 12
+transport: inproc
+timeout_ms: 250
+validator:
+  protocol: yuma
+  bond_decay: 0.6
+  tolerance: 0.2
+expect:
+  min_honest_weight_share: 0.8
+  max_failure_rate: 0.3
+miners:
+  - {uid: 0, stake: 320, quality: 1.0}
+  - {uid: 1, stake: 280, quality: 0.9}
+  - {uid: 2, stake: 240, quality: 1.0}
+  - {uid: 3, stake: 200, quality: 0.9, leave_after: 3}
+  - {uid: 4, stake: 180, quality: 1.0, leave_after: 3}
+  - {uid: 5, stake: 160, quality: 0.8}
+  - {uid: 6, stake: 140, quality: 1.0}
+  - {uid: 7, stake: 120, quality: 0.3, behavior: lazy}
+  - {uid: 8, stake: 100, quality: 1.0}

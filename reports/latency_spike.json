@@ -1,0 +1,206 @@
+{
+  "tool": "minersim",
+  "version": "0.2.0",
+  "generated_at": "2026-12-10 15:29:41 UTC",
+  "scenario": {
+    "name": "latency_spike",
+    "description": "Half the axons answer in 600 ms against a 250 ms deadline. The simulated validator sees timeouts, not slow answers, and the report shows which miners lose emissions because they were late rather than wrong.\n",
+    "seed": 5,
+    "rounds": 5,
+    "questions_per_round": 12,
+    "timeout_ms": 250.0,
+    "tolerance": 0.2,
+    "alpha": 1.0,
+    "bond_decay": 0.7
+  },
+  "verdict": "PASS",
+  "checks": [
+    {
+      "check": "failure rate <=",
+      "actual": 0.5,
+      "bound": 0.55,
+      "ok": true
+    },
+    {
+      "check": "p95 latency (ms) <=",
+      "actual": 600.0,
+      "bound": 600,
+      "ok": true
+    }
+  ],
+  "metrics": {
+    "scenario": "latency_spike",
+    "description": "Half the axons answer in 600 ms against a 250 ms deadline. The simulated validator sees timeouts, not slow answers, and the report shows which miners lose emissions because they were late rather than wrong.\n",
+    "protocol": "yuma",
+    "protocol_note": "stake-weighted median consensus, weight = stake share x bond",
+    "transport": "http",
+    "seed": 5,
+    "rounds": 5,
+    "questions_per_round": 12,
+    "miners": 10,
+    "top_uid": 0,
+    "top_weight_share": 0.2368,
+    "honest_weight_share": 1.0,
+    "dishonest_weight_share": 0,
+    "weight_gini": 0.5378,
+    "score_spread": 0.3822,
+    "consensus_error": 0.0271,
+    "consensus_error_last": 0.0348,
+    "failure_rate": 0.5,
+    "total_queries": 600,
+    "p95_latency_ms": 600.0,
+    "p50_latency_ms": 310.0,
+    "throughput_qps": 89.3,
+    "copiers": [],
+    "sybil_groups": {},
+    "per_miner": [
+      {
+        "uid": 0,
+        "behaviour": "honest",
+        "stake": 300.0,
+        "score": 0.6784,
+        "bond": 0.6034,
+        "weight": 0.2368,
+        "mean_abs_err": 0.0643,
+        "answer_corr": null
+      },
+      {
+        "uid": 1,
+        "behaviour": "honest",
+        "stake": 260.0,
+        "score": 0.7908,
+        "bond": 0.6467,
+        "weight": 0.2199,
+        "mean_abs_err": 0.0418,
+        "answer_corr": null
+      },
+      {
+        "uid": 2,
+        "behaviour": "honest",
+        "stake": 240.0,
+        "score": 0.819,
+        "bond": 0.6379,
+        "weight": 0.2003,
+        "mean_abs_err": 0.0362,
+        "answer_corr": null
+      },
+      {
+        "uid": 3,
+        "behaviour": "honest",
+        "stake": 220.0,
+        "score": 0.8137,
+        "bond": 0.6315,
+        "weight": 0.1817,
+        "mean_abs_err": 0.0373,
+        "answer_corr": null
+      },
+      {
+        "uid": 4,
+        "behaviour": "honest",
+        "stake": 200.0,
+        "score": 0.6961,
+        "bond": 0.6167,
+        "weight": 0.1613,
+        "mean_abs_err": 0.0608,
+        "answer_corr": null
+      },
+      {
+        "uid": 5,
+        "behaviour": "honest",
+        "stake": 180.0,
+        "score": 0.0,
+        "bond": 0.0,
+        "weight": 0.0,
+        "mean_abs_err": null,
+        "answer_corr": null
+      },
+      {
+        "uid": 6,
+        "behaviour": "honest",
+        "stake": 170.0,
+        "score": 0.0,
+        "bond": 0.0,
+        "weight": 0.0,
+        "mean_abs_err": null,
+        "answer_corr": null
+      },
+      {
+        "uid": 7,
+        "behaviour": "honest",
+        "stake": 160.0,
+        "score": 0.0,
+        "bond": 0.0,
+        "weight": 0.0,
+        "mean_abs_err": null,
+        "answer_corr": null
+      },
+      {
+        "uid": 8,
+        "behaviour": "honest",
+        "stake": 150.0,
+        "score": 0.0,
+        "bond": 0.0,
+        "weight": 0.0,
+        "mean_abs_err": null,
+        "answer_corr": null
+      },
+      {
+        "uid": 9,
+        "behaviour": "honest",
+        "stake": 120.0,
+        "score": 0.0,
+        "bond": 0.0,
+        "weight": 0.0,
+        "mean_abs_err": null,
+        "answer_corr": null
+      }
+    ],
+    "series": [
+      {
+        "round": 1,
+        "honest_weight_share": 1.0,
+        "dishonest_weight_share": 0,
+        "consensus_error": 0.0206,
+        "mean_score": 0.387,
+        "failures": 60,
+        "p95_latency_ms": 600.0
+      },
+      {
+        "round": 2,
+        "honest_weight_share": 1.0,
+        "dishonest_weight_share": 0,
+        "consensus_error": 0.021,
+        "mean_score": 0.4028,
+        "failures": 60,
+        "p95_latency_ms": 600.0
+      },
+      {
+        "round": 3,
+        "honest_weight_share": 1.0,
+        "dishonest_weight_share": 0,
+        "consensus_error": 0.029,
+        "mean_score": 0.3793,
+        "failures": 60,
+        "p95_latency_ms": 600.0
+      },
+      {
+        "round": 4,
+        "honest_weight_share": 1.0,
+        "dishonest_weight_share": 0,
+        "consensus_error": 0.0303,
+        "mean_score": 0.3553,
+        "failures": 60,
+        "p95_latency_ms": 600.0
+      },
+      {
+        "round": 5,
+        "honest_weight_share": 1.0,
+        "dishonest_weight_share": 0,
+        "consensus_error": 0.0348,
+        "mean_score": 0.3798,
+        "failures": 60,
+        "p95_latency_ms": 600.0
+      }
+    ]
+  }
+}

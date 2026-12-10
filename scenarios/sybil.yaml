@@ -1,0 +1,30 @@
+name: sybil
+description: >
+  Three UIDs controlled by one operator hold just over half the stake and all
+  answer the same fabricated value. Weights look healthy because their answers
+  score badly against the labeller, but consensus itself is captured: this is
+  the failure a weight-only dashboard cannot see.
+seed: 21
+rounds: 6
+questions_per_round: 16
+transport: inproc
+timeout_ms: 250
+validator:
+  protocol: yuma
+  bond_decay: 0.7
+  tolerance: 0.2
+expect:
+  # A majority-stake ring must not be able to move consensus.
+  max_consensus_error: 0.08
+  min_honest_weight_share: 0.5
+miners:
+  - {uid: 0, stake: 300, quality: 1.0}
+  - {uid: 1, stake: 250, quality: 0.9}
+  - {uid: 2, stake: 200, quality: 1.0}
+  - {uid: 3, stake: 150, quality: 0.8}
+  - {uid: 4, stake: 120, quality: 1.0}
+  - {uid: 5, stake: 90, quality: 0.9}
+  - {uid: 6, stake: 60, quality: 1.0}
+  - {uid: 7, stake: 420, behavior: sybil, sybil_group: ring, fixed_value: 0.92}
+  - {uid: 8, stake: 400, behavior: sybil, sybil_group: ring, fixed_value: 0.92}
+  - {uid: 9, stake: 380, behavior: sybil, sybil_group: ring, fixed_value: 0.92}
