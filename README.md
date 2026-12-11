@@ -205,7 +205,9 @@ minersim/
   scenarios.py   YAML/JSON schema, validation, builtin resolution
   report.py      JSON, single-file HTML (inline SVG), Markdown
   runner.py      run + compare
-  cli.py         run · list · compare · serve · validate
+  plugins.py     load a subnet's own consensus() from a file
+  lint.py        property checks for that rule (finite, deterministic, silence, ...)
+  cli.py         run · list · compare · serve · validate · init · lint
 scenarios/       6 ready scenarios
 tests/           51 tests (model, transports, schema, reports, CLI, compare, template, action, plugin, lint, docs claims)
 ```
