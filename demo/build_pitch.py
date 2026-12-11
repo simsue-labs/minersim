@@ -261,7 +261,12 @@ def build() -> Path:
     by = 30 * mm
     c.setFillColor(colors.HexColor("#121923"))
     c.rect(M, by, COL, 26 * mm, fill=1, stroke=0)
-    stats = [("29", "tests, all passing"), ("6", "attack scenarios"),
+    # the count is read from the test tree, so the pitch cannot go stale silently
+    test_count = sum(
+        path.read_text().count("\ndef test_")
+        for path in (ROOT / "tests").glob("test_*.py")
+    )
+    stats = [(str(test_count), "tests, all passing"), ("6", "attack scenarios"),
              ("4", "mechanisms compared"), ("< 1 s", "for a six-round run")]
     for i, (value, label) in enumerate(stats):
         x = M + 8 * mm + i * 42 * mm
