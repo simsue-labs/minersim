@@ -33,7 +33,7 @@ git clone https://github.com/simsue-labs/minersim && cd minersim
 python3 -m pip install -e .          # PyYAML is the only dependency
 minersim compare sybil               # four mechanisms, identical miners
 make demo                            # all six scenarios
-python -m pytest -q                  # 47 passed (34 at submission)
+python -m pytest -q                  # 50 passed (34 at submission)
 ```
 
 Every number quoted in the README has its command and expected output in

@@ -58,11 +58,15 @@ workflow snippet.
 
 ```bash
 pip install -e ".[dev]"   # pytest is the only extra; plain . installs just the runner
-python -m pytest -q       # 47 passed
+python -m pytest -q       # 50 passed
 ```
 
 They cover validator maths, the scenario loader (including rejected inputs), the HTTP transport,
-the expectations and the CLI. CI runs them on Python 3.10 and 3.12.
+the expectations, the CLI and the mechanism linter. CI runs them on Python 3.10 and 3.12.
+
+`tests/test_docs_claims.py` is the part a judge does not have to run by hand: it re-runs `sybil`
+and `weight_copying`, reads the numbers the README quotes back out of the run, and fails when the
+prose and the code disagree — including the test count in this repository's Layout section.
 
 ## 6. What does not work, stated plainly
 
