@@ -2,7 +2,7 @@
 
 **Reproducible local stress tests for Bittensor-style subnets — no chain, no stake, no testnet.**
 
-[60-second clip](https://simsue-labs.github.io/minersim/demo/minersim-60s.mp4) · [Demo video (3 min)](https://youtu.be/Nc5eCQmniBc) · [A report in your browser](https://simsue-labs.github.io/minersim/reports/sybil.html) · [Two-page pitch](docs/MinerSim-pitch.pdf) · [Scenario reference](docs/SCENARIOS.md) · [HTTP axon protocol](docs/AXON.md) · [Submission record](docs/SUBMISSION.md) · CI green on Python 3.10 and 3.12
+[60-second clip](https://simsue-labs.github.io/minersim/demo/minersim-60s.mp4) · [Demo video (3 min)](https://youtu.be/Nc5eCQmniBc) · [A report in your browser](https://simsue-labs.github.io/minersim/reports/sybil.html) · [Two-page pitch](docs/MinerSim-pitch.pdf) · [Scenario reference](docs/SCENARIOS.md) · [Live subnet capture](docs/CHAIN.md) · [HTTP axon protocol](docs/AXON.md) · [Submission record](docs/SUBMISSION.md) · CI green on Python 3.10 and 3.12
 
 A subnet's incentive mechanism is code that decides who gets paid. Today the only way to learn
 whether it survives weight copying, a sybil ring, lazy miners or flaky axons is to deploy to
@@ -137,6 +137,26 @@ Fields: `stake`, `quality`, `latency_ms`, `error_rate`, `copy_of`, `sybil_group`
 `fixed_value`, `leave_after`. Unknown keys are rejected — a typo in a scenario is an error,
 not a silently ignored knob. See [docs/SCENARIOS.md](docs/SCENARIOS.md).
 
+## Replay a real subnet, not a guess
+
+A scenario built from invented stakes only tells you what the mechanism does to your guess. One
+read-only call to a public subtensor node replaces the guess with the subnet's current metagraph:
+
+```console
+$ minersim capture 1
+MinerSim · live capture · subnet 1 · Bittensor
+  block 9701208 · tempo 99 · 256 hotkeys · 10 validator permits · 23 active
+  total stake 2,457,128 alpha · largest share 76.6%
+  scenario scenarios/live_netuid1.yaml (256 miners)
+$ minersim run scenarios/live_netuid1.yaml
+  honest weight 100.0% | consensus err 0.051 | 79,370 q/s
+```
+
+The generated file is an ordinary scenario — mark a few high-stake UIDs as `behavior: sybil` and
+the run shows what the *real* stake layout does to them. No wallet, no key, no SDK: the SCALE
+decoder is 80 lines of stdlib, it consumes the payload exactly, and it refuses a payload whose
+layout changed instead of shifting every stake by one field. See [docs/CHAIN.md](docs/CHAIN.md).
+
 ## The mock axon speaks HTTP
 
 `transport: http` starts one real HTTP server per miner on `127.0.0.1` and queries them in
@@ -185,9 +205,11 @@ and the per-miner table. `reports/<scenario>.json` is the same data for dashboar
   for predicting emission amounts.
 - Scoring compares each answer with a labeller's truth inside a tolerance. Real subnets
   approximate truth; that difference is why `consensus_error` is reported separately.
-- No Bittensor SDK dependency, no wallet, no netuid. The HTTP adapter is the integration
-  point: a real validator can call the mock axons, or MinerSim's scenario model can wrap a
-  real mechanism behind `Validator`.
+- No Bittensor SDK dependency, no wallet, no testnet deployment. The two integration points
+  are (`minersim capture`) reading a live metagraph into a scenario, and the HTTP adapter a
+  real validator can call instead of the mock axons.
+- A capture is a snapshot of one block, and the chain does not record behaviour: it says how
+  much stake sits behind each UID, not who copies whose answers.
 - A sybil ring spread over many UIDs defeats a per-UID stake cap (`stake_capped` fixes the
   three-UID case above, not 30 UIDs at 2% each). That limit is measured, not hidden.
 - **The seed feeds one random stream in the order miners are listed**, so reordering the same
@@ -207,9 +229,10 @@ minersim/
   runner.py      run + compare
   plugins.py     load a subnet's own consensus() from a file
   lint.py        property checks for that rule (finite, deterministic, silence, ...)
-  cli.py         run · list · compare · serve · validate · init · lint
-scenarios/       6 ready scenarios
-tests/           51 tests (model, transports, schema, reports, CLI, compare, template, action, plugin, lint, docs claims)
+  chain.py       read a live subnet's metagraph and write a scenario from it
+  cli.py         run · list · compare · serve · validate · init · lint · capture
+scenarios/       7 ready scenarios (one captured from subnet 1 on 2026-12-12)
+tests/           68 tests (model, transports, schema, reports, CLI, compare, template, action, plugin, lint, chain capture, docs claims)
 ```
 
 MIT · built for the 2026 Bittensor Global Hackathon, Track 2 (Tools and Infrastructure).

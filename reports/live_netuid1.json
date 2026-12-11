@@ -1,0 +1,2675 @@
+{
+  "tool": "minersim",
+  "version": "0.2.0",
+  "generated_at": "2026-12-11 19:52:29 UTC",
+  "scenario": {
+    "name": "live_netuid1",
+    "description": "Live capture of subnet 1 (Bittensor) at block 9701208, 2026-12-11T19:52:24Z. 256 neurons, 10 with a validator permit, 23 active, total stake 2,457,128 alpha. Stake is exactly what the chain reported; behaviour is left honest so you can pick the attacker.\n",
+    "seed": 7,
+    "rounds": 6,
+    "questions_per_round": 16,
+    "timeout_ms": 250.0,
+    "tolerance": 0.2,
+    "alpha": 1.0,
+    "bond_decay": 0.7
+  },
+  "verdict": "PASS",
+  "checks": [
+    {
+      "check": "honest weight share >=",
+      "actual": 1.0,
+      "bound": 0.5,
+      "ok": true
+    },
+    {
+      "check": "consensus error <=",
+      "actual": 0.0514,
+      "bound": 0.2,
+      "ok": true
+    }
+  ],
+  "metrics": {
+    "scenario": "live_netuid1",
+    "description": "Live capture of subnet 1 (Bittensor) at block 9701208, 2026-12-11T19:52:24Z. 256 neurons, 10 with a validator permit, 23 active, total stake 2,457,128 alpha. Stake is exactly what the chain reported; behaviour is left honest so you can pick the attacker.\n",
+    "protocol": "yuma",
+    "protocol_note": "stake-weighted median consensus, weight = stake share x bond",
+    "transport": "inproc",
+    "seed": 7,
+    "rounds": 6,
+    "questions_per_round": 16,
+    "miners": 256,
+    "top_uid": 252,
+    "top_weight_share": 0.7546,
+    "honest_weight_share": 1.0,
+    "dishonest_weight_share": 0,
+    "weight_gini": 0.9916,
+    "score_spread": 0.0447,
+    "consensus_error": 0.0514,
+    "consensus_error_last": 0.0644,
+    "failure_rate": 0.0,
+    "total_queries": 24576,
+    "p95_latency_ms": 5.0,
+    "p50_latency_ms": 5.0,
+    "throughput_qps": 79369.9,
+    "copiers": [],
+    "sybil_groups": {},
+    "per_miner": [
+      {
+        "uid": 0,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7595,
+        "bond": 0.6837,
+        "weight": 0.0,
+        "mean_abs_err": 0.0481,
+        "answer_corr": null
+      },
+      {
+        "uid": 1,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7153,
+        "bond": 0.6471,
+        "weight": 0.0,
+        "mean_abs_err": 0.0569,
+        "answer_corr": null
+      },
+      {
+        "uid": 2,
+        "behaviour": "honest",
+        "stake": 29.62,
+        "score": 0.7458,
+        "bond": 0.6662,
+        "weight": 0.0,
+        "mean_abs_err": 0.0508,
+        "answer_corr": null
+      },
+      {
+        "uid": 3,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7062,
+        "bond": 0.6543,
+        "weight": 0.0,
+        "mean_abs_err": 0.0588,
+        "answer_corr": null
+      },
+      {
+        "uid": 4,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7825,
+        "bond": 0.6703,
+        "weight": 0.0,
+        "mean_abs_err": 0.0435,
+        "answer_corr": null
+      },
+      {
+        "uid": 5,
+        "behaviour": "honest",
+        "stake": 2.95,
+        "score": 0.7974,
+        "bond": 0.6597,
+        "weight": 0.0,
+        "mean_abs_err": 0.0405,
+        "answer_corr": null
+      },
+      {
+        "uid": 6,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.802,
+        "bond": 0.6984,
+        "weight": 0.0,
+        "mean_abs_err": 0.0396,
+        "answer_corr": null
+      },
+      {
+        "uid": 7,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7443,
+        "bond": 0.6911,
+        "weight": 0.0,
+        "mean_abs_err": 0.0511,
+        "answer_corr": null
+      },
+      {
+        "uid": 8,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7305,
+        "bond": 0.677,
+        "weight": 0.0,
+        "mean_abs_err": 0.0539,
+        "answer_corr": null
+      },
+      {
+        "uid": 9,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7851,
+        "bond": 0.6822,
+        "weight": 0.0,
+        "mean_abs_err": 0.043,
+        "answer_corr": null
+      },
+      {
+        "uid": 10,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7735,
+        "bond": 0.6705,
+        "weight": 0.0,
+        "mean_abs_err": 0.0453,
+        "answer_corr": null
+      },
+      {
+        "uid": 11,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7408,
+        "bond": 0.6497,
+        "weight": 0.0,
+        "mean_abs_err": 0.0518,
+        "answer_corr": null
+      },
+      {
+        "uid": 12,
+        "behaviour": "honest",
+        "stake": 7.33,
+        "score": 0.7435,
+        "bond": 0.6652,
+        "weight": 0.0,
+        "mean_abs_err": 0.0513,
+        "answer_corr": null
+      },
+      {
+        "uid": 13,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7921,
+        "bond": 0.6535,
+        "weight": 0.0,
+        "mean_abs_err": 0.0416,
+        "answer_corr": null
+      },
+      {
+        "uid": 14,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8302,
+        "bond": 0.7081,
+        "weight": 0.0,
+        "mean_abs_err": 0.034,
+        "answer_corr": null
+      },
+      {
+        "uid": 15,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8044,
+        "bond": 0.6812,
+        "weight": 0.0,
+        "mean_abs_err": 0.0391,
+        "answer_corr": null
+      },
+      {
+        "uid": 16,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7617,
+        "bond": 0.6714,
+        "weight": 0.0,
+        "mean_abs_err": 0.0477,
+        "answer_corr": null
+      },
+      {
+        "uid": 17,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7481,
+        "bond": 0.6638,
+        "weight": 0.0,
+        "mean_abs_err": 0.0511,
+        "answer_corr": null
+      },
+      {
+        "uid": 18,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8123,
+        "bond": 0.7074,
+        "weight": 0.0,
+        "mean_abs_err": 0.0375,
+        "answer_corr": null
+      },
+      {
+        "uid": 19,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8083,
+        "bond": 0.6956,
+        "weight": 0.0,
+        "mean_abs_err": 0.0383,
+        "answer_corr": null
+      },
+      {
+        "uid": 20,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7168,
+        "bond": 0.6624,
+        "weight": 0.0,
+        "mean_abs_err": 0.0566,
+        "answer_corr": null
+      },
+      {
+        "uid": 21,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8473,
+        "bond": 0.7023,
+        "weight": 0.0,
+        "mean_abs_err": 0.0305,
+        "answer_corr": null
+      },
+      {
+        "uid": 22,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8114,
+        "bond": 0.6558,
+        "weight": 0.0,
+        "mean_abs_err": 0.0377,
+        "answer_corr": null
+      },
+      {
+        "uid": 23,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7502,
+        "bond": 0.6665,
+        "weight": 0.0,
+        "mean_abs_err": 0.05,
+        "answer_corr": null
+      },
+      {
+        "uid": 24,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7531,
+        "bond": 0.6744,
+        "weight": 0.0,
+        "mean_abs_err": 0.0494,
+        "answer_corr": null
+      },
+      {
+        "uid": 25,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7627,
+        "bond": 0.6843,
+        "weight": 0.0,
+        "mean_abs_err": 0.0475,
+        "answer_corr": null
+      },
+      {
+        "uid": 26,
+        "behaviour": "honest",
+        "stake": 199783.86,
+        "score": 0.8532,
+        "bond": 0.7087,
+        "weight": 0.0878,
+        "mean_abs_err": 0.0294,
+        "answer_corr": null
+      },
+      {
+        "uid": 27,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7585,
+        "bond": 0.6717,
+        "weight": 0.0,
+        "mean_abs_err": 0.0483,
+        "answer_corr": null
+      },
+      {
+        "uid": 28,
+        "behaviour": "honest",
+        "stake": 32606.19,
+        "score": 0.7954,
+        "bond": 0.6775,
+        "weight": 0.0137,
+        "mean_abs_err": 0.0409,
+        "answer_corr": null
+      },
+      {
+        "uid": 29,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7257,
+        "bond": 0.647,
+        "weight": 0.0,
+        "mean_abs_err": 0.0549,
+        "answer_corr": null
+      },
+      {
+        "uid": 30,
+        "behaviour": "honest",
+        "stake": 25348.85,
+        "score": 0.7134,
+        "bond": 0.6542,
+        "weight": 0.0103,
+        "mean_abs_err": 0.0588,
+        "answer_corr": null
+      },
+      {
+        "uid": 31,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.6274,
+        "bond": 0.6068,
+        "weight": 0.0,
+        "mean_abs_err": 0.0745,
+        "answer_corr": null
+      },
+      {
+        "uid": 32,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7439,
+        "bond": 0.6745,
+        "weight": 0.0,
+        "mean_abs_err": 0.0512,
+        "answer_corr": null
+      },
+      {
+        "uid": 33,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7514,
+        "bond": 0.6525,
+        "weight": 0.0,
+        "mean_abs_err": 0.0497,
+        "answer_corr": null
+      },
+      {
+        "uid": 34,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7424,
+        "bond": 0.6631,
+        "weight": 0.0,
+        "mean_abs_err": 0.0515,
+        "answer_corr": null
+      },
+      {
+        "uid": 35,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8014,
+        "bond": 0.6818,
+        "weight": 0.0,
+        "mean_abs_err": 0.0397,
+        "answer_corr": null
+      },
+      {
+        "uid": 36,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7352,
+        "bond": 0.6724,
+        "weight": 0.0,
+        "mean_abs_err": 0.053,
+        "answer_corr": null
+      },
+      {
+        "uid": 37,
+        "behaviour": "honest",
+        "stake": 7.32,
+        "score": 0.7383,
+        "bond": 0.6558,
+        "weight": 0.0,
+        "mean_abs_err": 0.0523,
+        "answer_corr": null
+      },
+      {
+        "uid": 38,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7937,
+        "bond": 0.6853,
+        "weight": 0.0,
+        "mean_abs_err": 0.0413,
+        "answer_corr": null
+      },
+      {
+        "uid": 39,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.736,
+        "bond": 0.6421,
+        "weight": 0.0,
+        "mean_abs_err": 0.0528,
+        "answer_corr": null
+      },
+      {
+        "uid": 40,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8401,
+        "bond": 0.7034,
+        "weight": 0.0,
+        "mean_abs_err": 0.032,
+        "answer_corr": null
+      },
+      {
+        "uid": 41,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.6978,
+        "bond": 0.6724,
+        "weight": 0.0,
+        "mean_abs_err": 0.0604,
+        "answer_corr": null
+      },
+      {
+        "uid": 42,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7269,
+        "bond": 0.6365,
+        "weight": 0.0,
+        "mean_abs_err": 0.0546,
+        "answer_corr": null
+      },
+      {
+        "uid": 43,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7086,
+        "bond": 0.6607,
+        "weight": 0.0,
+        "mean_abs_err": 0.0583,
+        "answer_corr": null
+      },
+      {
+        "uid": 44,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.6716,
+        "bond": 0.64,
+        "weight": 0.0,
+        "mean_abs_err": 0.0657,
+        "answer_corr": null
+      },
+      {
+        "uid": 45,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7714,
+        "bond": 0.6952,
+        "weight": 0.0,
+        "mean_abs_err": 0.0457,
+        "answer_corr": null
+      },
+      {
+        "uid": 46,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7267,
+        "bond": 0.6583,
+        "weight": 0.0,
+        "mean_abs_err": 0.0547,
+        "answer_corr": null
+      },
+      {
+        "uid": 47,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7621,
+        "bond": 0.6758,
+        "weight": 0.0,
+        "mean_abs_err": 0.0476,
+        "answer_corr": null
+      },
+      {
+        "uid": 48,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7365,
+        "bond": 0.6662,
+        "weight": 0.0,
+        "mean_abs_err": 0.0527,
+        "answer_corr": null
+      },
+      {
+        "uid": 49,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7894,
+        "bond": 0.7043,
+        "weight": 0.0,
+        "mean_abs_err": 0.0421,
+        "answer_corr": null
+      },
+      {
+        "uid": 50,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7894,
+        "bond": 0.6631,
+        "weight": 0.0,
+        "mean_abs_err": 0.0421,
+        "answer_corr": null
+      },
+      {
+        "uid": 51,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.6575,
+        "bond": 0.6487,
+        "weight": 0.0,
+        "mean_abs_err": 0.0685,
+        "answer_corr": null
+      },
+      {
+        "uid": 52,
+        "behaviour": "honest",
+        "stake": 31460.06,
+        "score": 0.7565,
+        "bond": 0.6791,
+        "weight": 0.0133,
+        "mean_abs_err": 0.0487,
+        "answer_corr": null
+      },
+      {
+        "uid": 53,
+        "behaviour": "honest",
+        "stake": 6.87,
+        "score": 0.7013,
+        "bond": 0.6466,
+        "weight": 0.0,
+        "mean_abs_err": 0.0597,
+        "answer_corr": null
+      },
+      {
+        "uid": 54,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7364,
+        "bond": 0.66,
+        "weight": 0.0,
+        "mean_abs_err": 0.0527,
+        "answer_corr": null
+      },
+      {
+        "uid": 55,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7164,
+        "bond": 0.6397,
+        "weight": 0.0,
+        "mean_abs_err": 0.0567,
+        "answer_corr": null
+      },
+      {
+        "uid": 56,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7706,
+        "bond": 0.7015,
+        "weight": 0.0,
+        "mean_abs_err": 0.0459,
+        "answer_corr": null
+      },
+      {
+        "uid": 57,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7157,
+        "bond": 0.6562,
+        "weight": 0.0,
+        "mean_abs_err": 0.0569,
+        "answer_corr": null
+      },
+      {
+        "uid": 58,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7615,
+        "bond": 0.6768,
+        "weight": 0.0,
+        "mean_abs_err": 0.0477,
+        "answer_corr": null
+      },
+      {
+        "uid": 59,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.78,
+        "bond": 0.6949,
+        "weight": 0.0,
+        "mean_abs_err": 0.044,
+        "answer_corr": null
+      },
+      {
+        "uid": 60,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8139,
+        "bond": 0.6965,
+        "weight": 0.0,
+        "mean_abs_err": 0.0372,
+        "answer_corr": null
+      },
+      {
+        "uid": 61,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7632,
+        "bond": 0.6766,
+        "weight": 0.0,
+        "mean_abs_err": 0.0474,
+        "answer_corr": null
+      },
+      {
+        "uid": 62,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7086,
+        "bond": 0.6852,
+        "weight": 0.0,
+        "mean_abs_err": 0.0583,
+        "answer_corr": null
+      },
+      {
+        "uid": 63,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7868,
+        "bond": 0.6773,
+        "weight": 0.0,
+        "mean_abs_err": 0.0426,
+        "answer_corr": null
+      },
+      {
+        "uid": 64,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.6287,
+        "bond": 0.6249,
+        "weight": 0.0,
+        "mean_abs_err": 0.0743,
+        "answer_corr": null
+      },
+      {
+        "uid": 65,
+        "behaviour": "honest",
+        "stake": 513.77,
+        "score": 0.734,
+        "bond": 0.6781,
+        "weight": 0.0002,
+        "mean_abs_err": 0.0532,
+        "answer_corr": null
+      },
+      {
+        "uid": 66,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7942,
+        "bond": 0.6956,
+        "weight": 0.0,
+        "mean_abs_err": 0.0412,
+        "answer_corr": null
+      },
+      {
+        "uid": 67,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.6632,
+        "bond": 0.636,
+        "weight": 0.0,
+        "mean_abs_err": 0.0674,
+        "answer_corr": null
+      },
+      {
+        "uid": 68,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7299,
+        "bond": 0.6399,
+        "weight": 0.0,
+        "mean_abs_err": 0.054,
+        "answer_corr": null
+      },
+      {
+        "uid": 69,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7211,
+        "bond": 0.6452,
+        "weight": 0.0,
+        "mean_abs_err": 0.0558,
+        "answer_corr": null
+      },
+      {
+        "uid": 70,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.768,
+        "bond": 0.6616,
+        "weight": 0.0,
+        "mean_abs_err": 0.0464,
+        "answer_corr": null
+      },
+      {
+        "uid": 71,
+        "behaviour": "honest",
+        "stake": 6.55,
+        "score": 0.7816,
+        "bond": 0.6553,
+        "weight": 0.0,
+        "mean_abs_err": 0.0437,
+        "answer_corr": null
+      },
+      {
+        "uid": 72,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7523,
+        "bond": 0.6766,
+        "weight": 0.0,
+        "mean_abs_err": 0.0495,
+        "answer_corr": null
+      },
+      {
+        "uid": 73,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7642,
+        "bond": 0.6644,
+        "weight": 0.0,
+        "mean_abs_err": 0.0472,
+        "answer_corr": null
+      },
+      {
+        "uid": 74,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7688,
+        "bond": 0.6789,
+        "weight": 0.0,
+        "mean_abs_err": 0.0462,
+        "answer_corr": null
+      },
+      {
+        "uid": 75,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8277,
+        "bond": 0.6926,
+        "weight": 0.0,
+        "mean_abs_err": 0.0345,
+        "answer_corr": null
+      },
+      {
+        "uid": 76,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7712,
+        "bond": 0.6745,
+        "weight": 0.0,
+        "mean_abs_err": 0.0458,
+        "answer_corr": null
+      },
+      {
+        "uid": 77,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7733,
+        "bond": 0.6825,
+        "weight": 0.0,
+        "mean_abs_err": 0.0453,
+        "answer_corr": null
+      },
+      {
+        "uid": 78,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7624,
+        "bond": 0.6585,
+        "weight": 0.0,
+        "mean_abs_err": 0.0475,
+        "answer_corr": null
+      },
+      {
+        "uid": 79,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7479,
+        "bond": 0.6834,
+        "weight": 0.0,
+        "mean_abs_err": 0.0504,
+        "answer_corr": null
+      },
+      {
+        "uid": 80,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7799,
+        "bond": 0.6852,
+        "weight": 0.0,
+        "mean_abs_err": 0.044,
+        "answer_corr": null
+      },
+      {
+        "uid": 81,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.832,
+        "bond": 0.6985,
+        "weight": 0.0,
+        "mean_abs_err": 0.0336,
+        "answer_corr": null
+      },
+      {
+        "uid": 82,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8426,
+        "bond": 0.674,
+        "weight": 0.0,
+        "mean_abs_err": 0.0315,
+        "answer_corr": null
+      },
+      {
+        "uid": 83,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7607,
+        "bond": 0.6718,
+        "weight": 0.0,
+        "mean_abs_err": 0.0479,
+        "answer_corr": null
+      },
+      {
+        "uid": 84,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7856,
+        "bond": 0.6743,
+        "weight": 0.0,
+        "mean_abs_err": 0.0429,
+        "answer_corr": null
+      },
+      {
+        "uid": 85,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7439,
+        "bond": 0.6757,
+        "weight": 0.0,
+        "mean_abs_err": 0.0512,
+        "answer_corr": null
+      },
+      {
+        "uid": 86,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7436,
+        "bond": 0.6737,
+        "weight": 0.0,
+        "mean_abs_err": 0.0513,
+        "answer_corr": null
+      },
+      {
+        "uid": 87,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7358,
+        "bond": 0.6398,
+        "weight": 0.0,
+        "mean_abs_err": 0.0528,
+        "answer_corr": null
+      },
+      {
+        "uid": 88,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.6777,
+        "bond": 0.6474,
+        "weight": 0.0,
+        "mean_abs_err": 0.0645,
+        "answer_corr": null
+      },
+      {
+        "uid": 89,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7345,
+        "bond": 0.6711,
+        "weight": 0.0,
+        "mean_abs_err": 0.0531,
+        "answer_corr": null
+      },
+      {
+        "uid": 90,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8092,
+        "bond": 0.7096,
+        "weight": 0.0,
+        "mean_abs_err": 0.0382,
+        "answer_corr": null
+      },
+      {
+        "uid": 91,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7659,
+        "bond": 0.6896,
+        "weight": 0.0,
+        "mean_abs_err": 0.0468,
+        "answer_corr": null
+      },
+      {
+        "uid": 92,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7571,
+        "bond": 0.6424,
+        "weight": 0.0,
+        "mean_abs_err": 0.0486,
+        "answer_corr": null
+      },
+      {
+        "uid": 93,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7744,
+        "bond": 0.6713,
+        "weight": 0.0,
+        "mean_abs_err": 0.0451,
+        "answer_corr": null
+      },
+      {
+        "uid": 94,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7087,
+        "bond": 0.6367,
+        "weight": 0.0,
+        "mean_abs_err": 0.0583,
+        "answer_corr": null
+      },
+      {
+        "uid": 95,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8354,
+        "bond": 0.6943,
+        "weight": 0.0,
+        "mean_abs_err": 0.0329,
+        "answer_corr": null
+      },
+      {
+        "uid": 96,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7848,
+        "bond": 0.6898,
+        "weight": 0.0,
+        "mean_abs_err": 0.043,
+        "answer_corr": null
+      },
+      {
+        "uid": 97,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7841,
+        "bond": 0.6946,
+        "weight": 0.0,
+        "mean_abs_err": 0.0432,
+        "answer_corr": null
+      },
+      {
+        "uid": 98,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.775,
+        "bond": 0.6747,
+        "weight": 0.0,
+        "mean_abs_err": 0.045,
+        "answer_corr": null
+      },
+      {
+        "uid": 99,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7789,
+        "bond": 0.6962,
+        "weight": 0.0,
+        "mean_abs_err": 0.0442,
+        "answer_corr": null
+      },
+      {
+        "uid": 100,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7817,
+        "bond": 0.6759,
+        "weight": 0.0,
+        "mean_abs_err": 0.0437,
+        "answer_corr": null
+      },
+      {
+        "uid": 101,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.6955,
+        "bond": 0.6465,
+        "weight": 0.0,
+        "mean_abs_err": 0.0609,
+        "answer_corr": null
+      },
+      {
+        "uid": 102,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8029,
+        "bond": 0.6924,
+        "weight": 0.0,
+        "mean_abs_err": 0.0394,
+        "answer_corr": null
+      },
+      {
+        "uid": 103,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8016,
+        "bond": 0.6965,
+        "weight": 0.0,
+        "mean_abs_err": 0.0397,
+        "answer_corr": null
+      },
+      {
+        "uid": 104,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.784,
+        "bond": 0.6683,
+        "weight": 0.0,
+        "mean_abs_err": 0.0432,
+        "answer_corr": null
+      },
+      {
+        "uid": 105,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8296,
+        "bond": 0.6777,
+        "weight": 0.0,
+        "mean_abs_err": 0.0341,
+        "answer_corr": null
+      },
+      {
+        "uid": 106,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8212,
+        "bond": 0.684,
+        "weight": 0.0,
+        "mean_abs_err": 0.0358,
+        "answer_corr": null
+      },
+      {
+        "uid": 107,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7851,
+        "bond": 0.7,
+        "weight": 0.0,
+        "mean_abs_err": 0.043,
+        "answer_corr": null
+      },
+      {
+        "uid": 108,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7583,
+        "bond": 0.6834,
+        "weight": 0.0,
+        "mean_abs_err": 0.0483,
+        "answer_corr": null
+      },
+      {
+        "uid": 109,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7787,
+        "bond": 0.6732,
+        "weight": 0.0,
+        "mean_abs_err": 0.0443,
+        "answer_corr": null
+      },
+      {
+        "uid": 110,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.857,
+        "bond": 0.7127,
+        "weight": 0.0,
+        "mean_abs_err": 0.0286,
+        "answer_corr": null
+      },
+      {
+        "uid": 111,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.6754,
+        "bond": 0.6586,
+        "weight": 0.0,
+        "mean_abs_err": 0.0653,
+        "answer_corr": null
+      },
+      {
+        "uid": 112,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7023,
+        "bond": 0.6578,
+        "weight": 0.0,
+        "mean_abs_err": 0.0595,
+        "answer_corr": null
+      },
+      {
+        "uid": 113,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8051,
+        "bond": 0.7175,
+        "weight": 0.0,
+        "mean_abs_err": 0.039,
+        "answer_corr": null
+      },
+      {
+        "uid": 114,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7904,
+        "bond": 0.7141,
+        "weight": 0.0,
+        "mean_abs_err": 0.0419,
+        "answer_corr": null
+      },
+      {
+        "uid": 115,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7286,
+        "bond": 0.6646,
+        "weight": 0.0,
+        "mean_abs_err": 0.0543,
+        "answer_corr": null
+      },
+      {
+        "uid": 116,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7354,
+        "bond": 0.6887,
+        "weight": 0.0,
+        "mean_abs_err": 0.0529,
+        "answer_corr": null
+      },
+      {
+        "uid": 117,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7408,
+        "bond": 0.6735,
+        "weight": 0.0,
+        "mean_abs_err": 0.0518,
+        "answer_corr": null
+      },
+      {
+        "uid": 118,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7517,
+        "bond": 0.6658,
+        "weight": 0.0,
+        "mean_abs_err": 0.0497,
+        "answer_corr": null
+      },
+      {
+        "uid": 119,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7459,
+        "bond": 0.6596,
+        "weight": 0.0,
+        "mean_abs_err": 0.0508,
+        "answer_corr": null
+      },
+      {
+        "uid": 120,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7314,
+        "bond": 0.66,
+        "weight": 0.0,
+        "mean_abs_err": 0.0537,
+        "answer_corr": null
+      },
+      {
+        "uid": 121,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7863,
+        "bond": 0.6743,
+        "weight": 0.0,
+        "mean_abs_err": 0.0427,
+        "answer_corr": null
+      },
+      {
+        "uid": 122,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.766,
+        "bond": 0.6768,
+        "weight": 0.0,
+        "mean_abs_err": 0.0468,
+        "answer_corr": null
+      },
+      {
+        "uid": 123,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8326,
+        "bond": 0.697,
+        "weight": 0.0,
+        "mean_abs_err": 0.0335,
+        "answer_corr": null
+      },
+      {
+        "uid": 124,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8318,
+        "bond": 0.7044,
+        "weight": 0.0,
+        "mean_abs_err": 0.0336,
+        "answer_corr": null
+      },
+      {
+        "uid": 125,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7741,
+        "bond": 0.6805,
+        "weight": 0.0,
+        "mean_abs_err": 0.0452,
+        "answer_corr": null
+      },
+      {
+        "uid": 126,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8017,
+        "bond": 0.7103,
+        "weight": 0.0,
+        "mean_abs_err": 0.0397,
+        "answer_corr": null
+      },
+      {
+        "uid": 127,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7465,
+        "bond": 0.6681,
+        "weight": 0.0,
+        "mean_abs_err": 0.0507,
+        "answer_corr": null
+      },
+      {
+        "uid": 128,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.6952,
+        "bond": 0.6335,
+        "weight": 0.0,
+        "mean_abs_err": 0.061,
+        "answer_corr": null
+      },
+      {
+        "uid": 129,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8477,
+        "bond": 0.7014,
+        "weight": 0.0,
+        "mean_abs_err": 0.0305,
+        "answer_corr": null
+      },
+      {
+        "uid": 130,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7941,
+        "bond": 0.6831,
+        "weight": 0.0,
+        "mean_abs_err": 0.0412,
+        "answer_corr": null
+      },
+      {
+        "uid": 131,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7556,
+        "bond": 0.6777,
+        "weight": 0.0,
+        "mean_abs_err": 0.0489,
+        "answer_corr": null
+      },
+      {
+        "uid": 132,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7676,
+        "bond": 0.654,
+        "weight": 0.0,
+        "mean_abs_err": 0.0465,
+        "answer_corr": null
+      },
+      {
+        "uid": 133,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7972,
+        "bond": 0.7014,
+        "weight": 0.0,
+        "mean_abs_err": 0.0406,
+        "answer_corr": null
+      },
+      {
+        "uid": 134,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.833,
+        "bond": 0.7098,
+        "weight": 0.0,
+        "mean_abs_err": 0.0334,
+        "answer_corr": null
+      },
+      {
+        "uid": 135,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7983,
+        "bond": 0.7151,
+        "weight": 0.0,
+        "mean_abs_err": 0.0403,
+        "answer_corr": null
+      },
+      {
+        "uid": 136,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.774,
+        "bond": 0.6853,
+        "weight": 0.0,
+        "mean_abs_err": 0.0452,
+        "answer_corr": null
+      },
+      {
+        "uid": 137,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7252,
+        "bond": 0.6786,
+        "weight": 0.0,
+        "mean_abs_err": 0.055,
+        "answer_corr": null
+      },
+      {
+        "uid": 138,
+        "behaviour": "honest",
+        "stake": 1192.21,
+        "score": 0.7965,
+        "bond": 0.6859,
+        "weight": 0.0005,
+        "mean_abs_err": 0.0407,
+        "answer_corr": null
+      },
+      {
+        "uid": 139,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8117,
+        "bond": 0.6672,
+        "weight": 0.0,
+        "mean_abs_err": 0.0377,
+        "answer_corr": null
+      },
+      {
+        "uid": 140,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7576,
+        "bond": 0.6708,
+        "weight": 0.0,
+        "mean_abs_err": 0.0485,
+        "answer_corr": null
+      },
+      {
+        "uid": 141,
+        "behaviour": "honest",
+        "stake": 46.69,
+        "score": 0.7291,
+        "bond": 0.6376,
+        "weight": 0.0,
+        "mean_abs_err": 0.0542,
+        "answer_corr": null
+      },
+      {
+        "uid": 142,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8269,
+        "bond": 0.6745,
+        "weight": 0.0,
+        "mean_abs_err": 0.0346,
+        "answer_corr": null
+      },
+      {
+        "uid": 143,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8169,
+        "bond": 0.7001,
+        "weight": 0.0,
+        "mean_abs_err": 0.0366,
+        "answer_corr": null
+      },
+      {
+        "uid": 144,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7078,
+        "bond": 0.6571,
+        "weight": 0.0,
+        "mean_abs_err": 0.0584,
+        "answer_corr": null
+      },
+      {
+        "uid": 145,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8064,
+        "bond": 0.6972,
+        "weight": 0.0,
+        "mean_abs_err": 0.0387,
+        "answer_corr": null
+      },
+      {
+        "uid": 146,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7949,
+        "bond": 0.6799,
+        "weight": 0.0,
+        "mean_abs_err": 0.041,
+        "answer_corr": null
+      },
+      {
+        "uid": 147,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.834,
+        "bond": 0.689,
+        "weight": 0.0,
+        "mean_abs_err": 0.0332,
+        "answer_corr": null
+      },
+      {
+        "uid": 148,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7532,
+        "bond": 0.6636,
+        "weight": 0.0,
+        "mean_abs_err": 0.0494,
+        "answer_corr": null
+      },
+      {
+        "uid": 149,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8195,
+        "bond": 0.6981,
+        "weight": 0.0,
+        "mean_abs_err": 0.0361,
+        "answer_corr": null
+      },
+      {
+        "uid": 150,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.725,
+        "bond": 0.6713,
+        "weight": 0.0,
+        "mean_abs_err": 0.055,
+        "answer_corr": null
+      },
+      {
+        "uid": 151,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.6675,
+        "bond": 0.6336,
+        "weight": 0.0,
+        "mean_abs_err": 0.0667,
+        "answer_corr": null
+      },
+      {
+        "uid": 152,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7427,
+        "bond": 0.6369,
+        "weight": 0.0,
+        "mean_abs_err": 0.0515,
+        "answer_corr": null
+      },
+      {
+        "uid": 153,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7248,
+        "bond": 0.6644,
+        "weight": 0.0,
+        "mean_abs_err": 0.055,
+        "answer_corr": null
+      },
+      {
+        "uid": 154,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.6929,
+        "bond": 0.6472,
+        "weight": 0.0,
+        "mean_abs_err": 0.0614,
+        "answer_corr": null
+      },
+      {
+        "uid": 155,
+        "behaviour": "honest",
+        "stake": 0.05,
+        "score": 0.66,
+        "bond": 0.6571,
+        "weight": 0.0,
+        "mean_abs_err": 0.068,
+        "answer_corr": null
+      },
+      {
+        "uid": 156,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8003,
+        "bond": 0.7014,
+        "weight": 0.0,
+        "mean_abs_err": 0.0399,
+        "answer_corr": null
+      },
+      {
+        "uid": 157,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7674,
+        "bond": 0.6758,
+        "weight": 0.0,
+        "mean_abs_err": 0.0465,
+        "answer_corr": null
+      },
+      {
+        "uid": 158,
+        "behaviour": "honest",
+        "stake": 7.46,
+        "score": 0.7852,
+        "bond": 0.6912,
+        "weight": 0.0,
+        "mean_abs_err": 0.043,
+        "answer_corr": null
+      },
+      {
+        "uid": 159,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7009,
+        "bond": 0.6541,
+        "weight": 0.0,
+        "mean_abs_err": 0.0598,
+        "answer_corr": null
+      },
+      {
+        "uid": 160,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7214,
+        "bond": 0.6658,
+        "weight": 0.0,
+        "mean_abs_err": 0.0557,
+        "answer_corr": null
+      },
+      {
+        "uid": 161,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8342,
+        "bond": 0.7052,
+        "weight": 0.0,
+        "mean_abs_err": 0.0332,
+        "answer_corr": null
+      },
+      {
+        "uid": 162,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7492,
+        "bond": 0.6966,
+        "weight": 0.0,
+        "mean_abs_err": 0.0502,
+        "answer_corr": null
+      },
+      {
+        "uid": 163,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7277,
+        "bond": 0.6551,
+        "weight": 0.0,
+        "mean_abs_err": 0.0545,
+        "answer_corr": null
+      },
+      {
+        "uid": 164,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8048,
+        "bond": 0.6706,
+        "weight": 0.0,
+        "mean_abs_err": 0.039,
+        "answer_corr": null
+      },
+      {
+        "uid": 165,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7597,
+        "bond": 0.6695,
+        "weight": 0.0,
+        "mean_abs_err": 0.0481,
+        "answer_corr": null
+      },
+      {
+        "uid": 166,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7774,
+        "bond": 0.6812,
+        "weight": 0.0,
+        "mean_abs_err": 0.0445,
+        "answer_corr": null
+      },
+      {
+        "uid": 167,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7764,
+        "bond": 0.6863,
+        "weight": 0.0,
+        "mean_abs_err": 0.0447,
+        "answer_corr": null
+      },
+      {
+        "uid": 168,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7695,
+        "bond": 0.6586,
+        "weight": 0.0,
+        "mean_abs_err": 0.0461,
+        "answer_corr": null
+      },
+      {
+        "uid": 169,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7882,
+        "bond": 0.6833,
+        "weight": 0.0,
+        "mean_abs_err": 0.0424,
+        "answer_corr": null
+      },
+      {
+        "uid": 170,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7567,
+        "bond": 0.6953,
+        "weight": 0.0,
+        "mean_abs_err": 0.0487,
+        "answer_corr": null
+      },
+      {
+        "uid": 171,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7956,
+        "bond": 0.6585,
+        "weight": 0.0,
+        "mean_abs_err": 0.0409,
+        "answer_corr": null
+      },
+      {
+        "uid": 172,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7211,
+        "bond": 0.6622,
+        "weight": 0.0,
+        "mean_abs_err": 0.0558,
+        "answer_corr": null
+      },
+      {
+        "uid": 173,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7519,
+        "bond": 0.6549,
+        "weight": 0.0,
+        "mean_abs_err": 0.0496,
+        "answer_corr": null
+      },
+      {
+        "uid": 174,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7733,
+        "bond": 0.6757,
+        "weight": 0.0,
+        "mean_abs_err": 0.0453,
+        "answer_corr": null
+      },
+      {
+        "uid": 175,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7995,
+        "bond": 0.6884,
+        "weight": 0.0,
+        "mean_abs_err": 0.0401,
+        "answer_corr": null
+      },
+      {
+        "uid": 176,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8235,
+        "bond": 0.6813,
+        "weight": 0.0,
+        "mean_abs_err": 0.0353,
+        "answer_corr": null
+      },
+      {
+        "uid": 177,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7037,
+        "bond": 0.6672,
+        "weight": 0.0,
+        "mean_abs_err": 0.0593,
+        "answer_corr": null
+      },
+      {
+        "uid": 178,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7143,
+        "bond": 0.6459,
+        "weight": 0.0,
+        "mean_abs_err": 0.0571,
+        "answer_corr": null
+      },
+      {
+        "uid": 179,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7453,
+        "bond": 0.6736,
+        "weight": 0.0,
+        "mean_abs_err": 0.0509,
+        "answer_corr": null
+      },
+      {
+        "uid": 180,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7907,
+        "bond": 0.7024,
+        "weight": 0.0,
+        "mean_abs_err": 0.0419,
+        "answer_corr": null
+      },
+      {
+        "uid": 181,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7944,
+        "bond": 0.7021,
+        "weight": 0.0,
+        "mean_abs_err": 0.0411,
+        "answer_corr": null
+      },
+      {
+        "uid": 182,
+        "behaviour": "honest",
+        "stake": 7.57,
+        "score": 0.8284,
+        "bond": 0.7067,
+        "weight": 0.0,
+        "mean_abs_err": 0.0343,
+        "answer_corr": null
+      },
+      {
+        "uid": 183,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7772,
+        "bond": 0.6875,
+        "weight": 0.0,
+        "mean_abs_err": 0.0446,
+        "answer_corr": null
+      },
+      {
+        "uid": 184,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7877,
+        "bond": 0.6921,
+        "weight": 0.0,
+        "mean_abs_err": 0.0425,
+        "answer_corr": null
+      },
+      {
+        "uid": 185,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7337,
+        "bond": 0.6483,
+        "weight": 0.0,
+        "mean_abs_err": 0.0533,
+        "answer_corr": null
+      },
+      {
+        "uid": 186,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7823,
+        "bond": 0.6625,
+        "weight": 0.0,
+        "mean_abs_err": 0.0435,
+        "answer_corr": null
+      },
+      {
+        "uid": 187,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8073,
+        "bond": 0.6738,
+        "weight": 0.0,
+        "mean_abs_err": 0.0385,
+        "answer_corr": null
+      },
+      {
+        "uid": 188,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7488,
+        "bond": 0.6558,
+        "weight": 0.0,
+        "mean_abs_err": 0.0502,
+        "answer_corr": null
+      },
+      {
+        "uid": 189,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8059,
+        "bond": 0.6797,
+        "weight": 0.0,
+        "mean_abs_err": 0.0388,
+        "answer_corr": null
+      },
+      {
+        "uid": 190,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7426,
+        "bond": 0.6691,
+        "weight": 0.0,
+        "mean_abs_err": 0.0515,
+        "answer_corr": null
+      },
+      {
+        "uid": 191,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.631,
+        "bond": 0.6553,
+        "weight": 0.0,
+        "mean_abs_err": 0.0738,
+        "answer_corr": null
+      },
+      {
+        "uid": 192,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8008,
+        "bond": 0.6788,
+        "weight": 0.0,
+        "mean_abs_err": 0.0398,
+        "answer_corr": null
+      },
+      {
+        "uid": 193,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8164,
+        "bond": 0.6837,
+        "weight": 0.0,
+        "mean_abs_err": 0.0367,
+        "answer_corr": null
+      },
+      {
+        "uid": 194,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8361,
+        "bond": 0.702,
+        "weight": 0.0,
+        "mean_abs_err": 0.0328,
+        "answer_corr": null
+      },
+      {
+        "uid": 195,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.76,
+        "bond": 0.6608,
+        "weight": 0.0,
+        "mean_abs_err": 0.048,
+        "answer_corr": null
+      },
+      {
+        "uid": 196,
+        "behaviour": "honest",
+        "stake": 697.75,
+        "score": 0.8095,
+        "bond": 0.71,
+        "weight": 0.0003,
+        "mean_abs_err": 0.0381,
+        "answer_corr": null
+      },
+      {
+        "uid": 197,
+        "behaviour": "honest",
+        "stake": 3.37,
+        "score": 0.6968,
+        "bond": 0.6627,
+        "weight": 0.0,
+        "mean_abs_err": 0.0606,
+        "answer_corr": null
+      },
+      {
+        "uid": 198,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7641,
+        "bond": 0.681,
+        "weight": 0.0,
+        "mean_abs_err": 0.0472,
+        "answer_corr": null
+      },
+      {
+        "uid": 199,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7416,
+        "bond": 0.6756,
+        "weight": 0.0,
+        "mean_abs_err": 0.0517,
+        "answer_corr": null
+      },
+      {
+        "uid": 200,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7397,
+        "bond": 0.6808,
+        "weight": 0.0,
+        "mean_abs_err": 0.0521,
+        "answer_corr": null
+      },
+      {
+        "uid": 201,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7988,
+        "bond": 0.6834,
+        "weight": 0.0,
+        "mean_abs_err": 0.0402,
+        "answer_corr": null
+      },
+      {
+        "uid": 202,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7798,
+        "bond": 0.6703,
+        "weight": 0.0,
+        "mean_abs_err": 0.044,
+        "answer_corr": null
+      },
+      {
+        "uid": 203,
+        "behaviour": "honest",
+        "stake": 1731.47,
+        "score": 0.7854,
+        "bond": 0.6794,
+        "weight": 0.0007,
+        "mean_abs_err": 0.0429,
+        "answer_corr": null
+      },
+      {
+        "uid": 204,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8179,
+        "bond": 0.7093,
+        "weight": 0.0,
+        "mean_abs_err": 0.0364,
+        "answer_corr": null
+      },
+      {
+        "uid": 205,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7424,
+        "bond": 0.677,
+        "weight": 0.0,
+        "mean_abs_err": 0.0515,
+        "answer_corr": null
+      },
+      {
+        "uid": 206,
+        "behaviour": "honest",
+        "stake": 685.79,
+        "score": 0.752,
+        "bond": 0.6681,
+        "weight": 0.0003,
+        "mean_abs_err": 0.0496,
+        "answer_corr": null
+      },
+      {
+        "uid": 207,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7838,
+        "bond": 0.677,
+        "weight": 0.0,
+        "mean_abs_err": 0.0432,
+        "answer_corr": null
+      },
+      {
+        "uid": 208,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7561,
+        "bond": 0.6712,
+        "weight": 0.0,
+        "mean_abs_err": 0.0488,
+        "answer_corr": null
+      },
+      {
+        "uid": 209,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.74,
+        "bond": 0.6511,
+        "weight": 0.0,
+        "mean_abs_err": 0.052,
+        "answer_corr": null
+      },
+      {
+        "uid": 210,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8169,
+        "bond": 0.702,
+        "weight": 0.0,
+        "mean_abs_err": 0.0366,
+        "answer_corr": null
+      },
+      {
+        "uid": 211,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7935,
+        "bond": 0.6798,
+        "weight": 0.0,
+        "mean_abs_err": 0.0413,
+        "answer_corr": null
+      },
+      {
+        "uid": 212,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.6741,
+        "bond": 0.6423,
+        "weight": 0.0,
+        "mean_abs_err": 0.0652,
+        "answer_corr": null
+      },
+      {
+        "uid": 213,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7005,
+        "bond": 0.6489,
+        "weight": 0.0,
+        "mean_abs_err": 0.0599,
+        "answer_corr": null
+      },
+      {
+        "uid": 214,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7601,
+        "bond": 0.6628,
+        "weight": 0.0,
+        "mean_abs_err": 0.048,
+        "answer_corr": null
+      },
+      {
+        "uid": 215,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7503,
+        "bond": 0.6541,
+        "weight": 0.0,
+        "mean_abs_err": 0.0499,
+        "answer_corr": null
+      },
+      {
+        "uid": 216,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7804,
+        "bond": 0.6965,
+        "weight": 0.0,
+        "mean_abs_err": 0.0439,
+        "answer_corr": null
+      },
+      {
+        "uid": 217,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8109,
+        "bond": 0.6904,
+        "weight": 0.0,
+        "mean_abs_err": 0.0378,
+        "answer_corr": null
+      },
+      {
+        "uid": 218,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7767,
+        "bond": 0.682,
+        "weight": 0.0,
+        "mean_abs_err": 0.0447,
+        "answer_corr": null
+      },
+      {
+        "uid": 219,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8038,
+        "bond": 0.6753,
+        "weight": 0.0,
+        "mean_abs_err": 0.0392,
+        "answer_corr": null
+      },
+      {
+        "uid": 220,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7703,
+        "bond": 0.7029,
+        "weight": 0.0,
+        "mean_abs_err": 0.0459,
+        "answer_corr": null
+      },
+      {
+        "uid": 221,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7631,
+        "bond": 0.6741,
+        "weight": 0.0,
+        "mean_abs_err": 0.0474,
+        "answer_corr": null
+      },
+      {
+        "uid": 222,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7852,
+        "bond": 0.6889,
+        "weight": 0.0,
+        "mean_abs_err": 0.043,
+        "answer_corr": null
+      },
+      {
+        "uid": 223,
+        "behaviour": "honest",
+        "stake": 7.51,
+        "score": 0.7676,
+        "bond": 0.6743,
+        "weight": 0.0,
+        "mean_abs_err": 0.0465,
+        "answer_corr": null
+      },
+      {
+        "uid": 224,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7496,
+        "bond": 0.6692,
+        "weight": 0.0,
+        "mean_abs_err": 0.0501,
+        "answer_corr": null
+      },
+      {
+        "uid": 225,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8598,
+        "bond": 0.6987,
+        "weight": 0.0,
+        "mean_abs_err": 0.028,
+        "answer_corr": null
+      },
+      {
+        "uid": 226,
+        "behaviour": "honest",
+        "stake": 44752.72,
+        "score": 0.6667,
+        "bond": 0.657,
+        "weight": 0.0182,
+        "mean_abs_err": 0.0667,
+        "answer_corr": null
+      },
+      {
+        "uid": 227,
+        "behaviour": "honest",
+        "stake": 138.61,
+        "score": 0.7665,
+        "bond": 0.695,
+        "weight": 0.0001,
+        "mean_abs_err": 0.0467,
+        "answer_corr": null
+      },
+      {
+        "uid": 228,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7719,
+        "bond": 0.6894,
+        "weight": 0.0,
+        "mean_abs_err": 0.0459,
+        "answer_corr": null
+      },
+      {
+        "uid": 229,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7571,
+        "bond": 0.6716,
+        "weight": 0.0,
+        "mean_abs_err": 0.0486,
+        "answer_corr": null
+      },
+      {
+        "uid": 230,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.662,
+        "bond": 0.6381,
+        "weight": 0.0,
+        "mean_abs_err": 0.0676,
+        "answer_corr": null
+      },
+      {
+        "uid": 231,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7856,
+        "bond": 0.6995,
+        "weight": 0.0,
+        "mean_abs_err": 0.0429,
+        "answer_corr": null
+      },
+      {
+        "uid": 232,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.741,
+        "bond": 0.692,
+        "weight": 0.0,
+        "mean_abs_err": 0.0518,
+        "answer_corr": null
+      },
+      {
+        "uid": 233,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7981,
+        "bond": 0.6886,
+        "weight": 0.0,
+        "mean_abs_err": 0.0404,
+        "answer_corr": null
+      },
+      {
+        "uid": 234,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.87,
+        "bond": 0.6812,
+        "weight": 0.0,
+        "mean_abs_err": 0.026,
+        "answer_corr": null
+      },
+      {
+        "uid": 235,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7376,
+        "bond": 0.6814,
+        "weight": 0.0,
+        "mean_abs_err": 0.0525,
+        "answer_corr": null
+      },
+      {
+        "uid": 236,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.8084,
+        "bond": 0.7001,
+        "weight": 0.0,
+        "mean_abs_err": 0.0383,
+        "answer_corr": null
+      },
+      {
+        "uid": 237,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.712,
+        "bond": 0.6652,
+        "weight": 0.0,
+        "mean_abs_err": 0.0576,
+        "answer_corr": null
+      },
+      {
+        "uid": 238,
+        "behaviour": "honest",
+        "stake": 591.78,
+        "score": 0.7885,
+        "bond": 0.6763,
+        "weight": 0.0002,
+        "mean_abs_err": 0.0423,
+        "answer_corr": null
+      },
+      {
+        "uid": 239,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7384,
+        "bond": 0.6961,
+        "weight": 0.0,
+        "mean_abs_err": 0.0523,
+        "answer_corr": null
+      },
+      {
+        "uid": 240,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.812,
+        "bond": 0.6857,
+        "weight": 0.0,
+        "mean_abs_err": 0.0376,
+        "answer_corr": null
+      },
+      {
+        "uid": 241,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7602,
+        "bond": 0.6939,
+        "weight": 0.0,
+        "mean_abs_err": 0.048,
+        "answer_corr": null
+      },
+      {
+        "uid": 242,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7871,
+        "bond": 0.692,
+        "weight": 0.0,
+        "mean_abs_err": 0.0426,
+        "answer_corr": null
+      },
+      {
+        "uid": 243,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7505,
+        "bond": 0.6787,
+        "weight": 0.0,
+        "mean_abs_err": 0.0499,
+        "answer_corr": null
+      },
+      {
+        "uid": 244,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.69,
+        "bond": 0.6582,
+        "weight": 0.0,
+        "mean_abs_err": 0.062,
+        "answer_corr": null
+      },
+      {
+        "uid": 245,
+        "behaviour": "honest",
+        "stake": 6.67,
+        "score": 0.7709,
+        "bond": 0.6688,
+        "weight": 0.0,
+        "mean_abs_err": 0.0458,
+        "answer_corr": null
+      },
+      {
+        "uid": 246,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.6991,
+        "bond": 0.6578,
+        "weight": 0.0,
+        "mean_abs_err": 0.0602,
+        "answer_corr": null
+      },
+      {
+        "uid": 247,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.816,
+        "bond": 0.6743,
+        "weight": 0.0,
+        "mean_abs_err": 0.0368,
+        "answer_corr": null
+      },
+      {
+        "uid": 248,
+        "behaviour": "honest",
+        "stake": 13992.59,
+        "score": 0.7787,
+        "bond": 0.6807,
+        "weight": 0.0059,
+        "mean_abs_err": 0.0443,
+        "answer_corr": null
+      },
+      {
+        "uid": 249,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7801,
+        "bond": 0.6669,
+        "weight": 0.0,
+        "mean_abs_err": 0.044,
+        "answer_corr": null
+      },
+      {
+        "uid": 250,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7742,
+        "bond": 0.7022,
+        "weight": 0.0,
+        "mean_abs_err": 0.0452,
+        "answer_corr": null
+      },
+      {
+        "uid": 251,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7177,
+        "bond": 0.6554,
+        "weight": 0.0,
+        "mean_abs_err": 0.0565,
+        "answer_corr": null
+      },
+      {
+        "uid": 252,
+        "behaviour": "honest",
+        "stake": 1881264.81,
+        "score": 0.6778,
+        "bond": 0.6466,
+        "weight": 0.7546,
+        "mean_abs_err": 0.0644,
+        "answer_corr": null
+      },
+      {
+        "uid": 253,
+        "behaviour": "honest",
+        "stake": 222228.03,
+        "score": 0.719,
+        "bond": 0.68,
+        "weight": 0.0937,
+        "mean_abs_err": 0.0562,
+        "answer_corr": null
+      },
+      {
+        "uid": 254,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.723,
+        "bond": 0.6573,
+        "weight": 0.0,
+        "mean_abs_err": 0.0554,
+        "answer_corr": null
+      },
+      {
+        "uid": 255,
+        "behaviour": "honest",
+        "stake": 0.0,
+        "score": 0.7725,
+        "bond": 0.6791,
+        "weight": 0.0,
+        "mean_abs_err": 0.0455,
+        "answer_corr": null
+      }
+    ],
+    "series": [
+      {
+        "round": 1,
+        "honest_weight_share": 1.0,
+        "dishonest_weight_share": 0,
+        "consensus_error": 0.0502,
+        "mean_score": 0.7631,
+        "failures": 0,
+        "p95_latency_ms": 5.0
+      },
+      {
+        "round": 2,
+        "honest_weight_share": 1.0,
+        "dishonest_weight_share": 0,
+        "consensus_error": 0.0422,
+        "mean_score": 0.7658,
+        "failures": 0,
+        "p95_latency_ms": 5.0
+      },
+      {
+        "round": 3,
+        "honest_weight_share": 1.0,
+        "dishonest_weight_share": 0,
+        "consensus_error": 0.0543,
+        "mean_score": 0.7634,
+        "failures": 0,
+        "p95_latency_ms": 5.0
+      },
+      {
+        "round": 4,
+        "honest_weight_share": 1.0,
+        "dishonest_weight_share": 0,
+        "consensus_error": 0.0595,
+        "mean_score": 0.7658,
+        "failures": 0,
+        "p95_latency_ms": 5.0
+      },
+      {
+        "round": 5,
+        "honest_weight_share": 1.0,
+        "dishonest_weight_share": 0,
+        "consensus_error": 0.0377,
+        "mean_score": 0.7672,
+        "failures": 0,
+        "p95_latency_ms": 5.0
+      },
+      {
+        "round": 6,
+        "honest_weight_share": 1.0,
+        "dishonest_weight_share": 0,
+        "consensus_error": 0.0644,
+        "mean_score": 0.7634,
+        "failures": 0,
+        "p95_latency_ms": 5.0
+      }
+    ]
+  }
+}

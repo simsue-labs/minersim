@@ -1,0 +1,21 @@
+{
+  "netuid": 1,
+  "block": 9701209,
+  "tempo": 99,
+  "num_uids": 256,
+  "hotkeys": 256,
+  "validators": 10,
+  "active": 23,
+  "total_stake_rao": 2457128477302906,
+  "requested": [
+    0,
+    7,
+    8,
+    30,
+    52,
+    53,
+    56,
+    57,
+    69
+  ]
+}

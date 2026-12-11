@@ -34,7 +34,7 @@ def test_readme_test_count_matches_the_test_file():
     assert match, "README no longer states the test count in its Layout section"
     stated = int(match.group(1))
     actual = sum(
-        len(re.findall(r"^def test_", path.read_text(), re.M))
+        len(re.findall(r"^\s*def test_", path.read_text(), re.M))
         for path in sorted((ROOT / "tests").glob("test_*.py"))
     )
     assert stated == actual, (

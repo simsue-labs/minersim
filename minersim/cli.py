@@ -10,6 +10,13 @@ import time
 from pathlib import Path
 
 from .axon import AxonFarm
+from .chain import (
+    DEFAULT_RPC,
+    ChainClient,
+    ChainError,
+    capture_to_scenario,
+    write_scenario,
+)
 from .lint import failed, lint_consensus
 from .plugins import PluginError, load_consensus
 from .report import build_report, check_expectations, verdict
@@ -69,6 +76,21 @@ def main(argv: list[str] | None = None) -> int:
     p_init.add_argument("--out", default="scenarios")
     p_init.add_argument("--force", action="store_true")
 
+    p_cap = sub.add_parser(
+        "capture", help="read a live subnet's metagraph and write a scenario from it"
+    )
+    p_cap.add_argument("netuid", type=int, help="subnet id, e.g. 1")
+    p_cap.add_argument("--rpc", default=DEFAULT_RPC, help=f"subtensor RPC (default {DEFAULT_RPC})")
+    p_cap.add_argument("--out", default=None, help="scenario path (default scenarios/live_netuid<N>.yaml)")
+    p_cap.add_argument("--top", type=int, default=None, help="keep only the N largest stakes")
+    p_cap.add_argument("--active-only", action="store_true", help="keep only neurons active this epoch")
+    p_cap.add_argument("--validators-only", action="store_true", help="keep only validator permits")
+    p_cap.add_argument("--protocol", choices=PROTOCOLS, default="yuma")
+    p_cap.add_argument("--seed", type=int, default=7)
+    p_cap.add_argument("--rounds", type=int, default=6)
+    p_cap.add_argument("--force", action="store_true", help="overwrite an existing scenario")
+    p_cap.add_argument("--json", action="store_true", help="print the capture summary as JSON only")
+
     p_lint = sub.add_parser(
         "lint", help="check a mechanism file against consensus properties"
     )
@@ -96,7 +118,12 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "lint":
             return _cmd_lint(args)
+        if args.command == "capture":
+            return _cmd_capture(args)
         return _cmd_run(args)
+    except ChainError as exc:
+        print(f"minersim: cannot read the chain: {exc}", file=sys.stderr)
+        return 3
     except ScenarioError as exc:
         print(f"minersim: {exc}", file=sys.stderr)
         return 2
@@ -126,6 +153,35 @@ def _cmd_lint(args) -> int:
     elif bad:
         print(f"minersim: {len(bad)} advisory note(s); no hard failure")
     return 1 if hard_bad else 0
+
+
+def _cmd_capture(args) -> int:
+    client = ChainClient(args.rpc)
+    capture = client.capture(args.netuid)
+    scenario = capture_to_scenario(
+        capture,
+        top=args.top,
+        active_only=args.active_only,
+        validators_only=args.validators_only,
+        protocol=args.protocol,
+        seed=args.seed,
+        rounds=args.rounds,
+    )
+    out = args.out or str(Path("scenarios") / f"live_netuid{args.netuid}.yaml")
+    path = write_scenario(scenario, out, force=args.force)
+    summary = capture.summary() | {"scenario": str(path), "miners": len(scenario["miners"])}
+    if args.json:
+        print(json.dumps(summary, indent=2))
+        return 0
+    print(f"MinerSim · live capture · subnet {summary['netuid']} · {summary['chain'] or '?'}")
+    print(f"  block {summary['block']} · tempo {summary['tempo']} · "
+          f"{summary['neurons']} hotkeys · {summary['validators']} validator permits · "
+          f"{summary['active']} active")
+    print(f"  total stake {summary['total_stake_alpha']:,.0f} alpha · "
+          f"largest share {summary['top_stake_share']:.1%}")
+    print(f"  scenario {path} ({summary['miners']} miners)")
+    print(f"next: minersim run {path}")
+    return 0
 
 
 def _cmd_list(args) -> int:
