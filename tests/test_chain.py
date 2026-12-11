@@ -68,6 +68,12 @@ class DecodeTest(unittest.TestCase):
         with self.assertRaises(ChainError):
             decode_selective_metagraph(b"")
 
+    def test_none_option_says_the_subnet_is_not_reportable(self):
+        # A node answers a netuid it does not report with Option::None, one byte.
+        with self.assertRaises(ChainError) as ctx:
+            decode_selective_metagraph(b"\x00")
+        self.assertIn("not reportable", str(ctx.exception))
+
 
 class FakeNode(ChainClient):
     """A node that answers from memory, so `capture()` is tested without sockets."""
@@ -169,6 +175,17 @@ class CaptureTest(unittest.TestCase):
 
         with self.assertRaises(ChainError):
             Broken().capture(1)
+
+    def test_an_unlisted_netuid_is_refused_with_a_readable_message(self):
+        class Unlisted(FakeNode):
+            def call(self, method, params=None):
+                if method == "subnetInfo_getSelectiveMetagraph":
+                    return [0]  # Option::None
+                return super().call(method, params)
+
+        with self.assertRaises(ChainError) as ctx:
+            Unlisted().capture(9999)
+        self.assertIn("not reportable", str(ctx.exception))
 
 
 if __name__ == "__main__":

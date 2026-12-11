@@ -232,7 +232,7 @@ minersim/
   chain.py       read a live subnet's metagraph and write a scenario from it
   cli.py         run · list · compare · serve · validate · init · lint · capture
 scenarios/       7 ready scenarios (one captured from subnet 1 on 2026-12-12)
-tests/           68 tests (model, transports, schema, reports, CLI, compare, template, action, plugin, lint, chain capture, docs claims)
+tests/           70 tests (model, transports, schema, reports, CLI, compare, template, action, plugin, lint, chain capture, docs claims)
 ```
 
 MIT · built for the 2026 Bittensor Global Hackathon, Track 2 (Tools and Infrastructure).

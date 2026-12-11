@@ -7,7 +7,7 @@ reproducible from a clean clone; nothing here is a projection.
 
 Since the first submission (2026-12-11), the repository moved:
 
-- **68 tests**, CI green on Python 3.10 and 3.12 (34 at submission, 51 on 12-11).
+- **70 tests**, CI green on Python 3.10 and 3.12 (34 at submission, 51 on 12-11).
 - **A live-subnet reader**: `minersim capture <netuid>` reads one subnet's current metagraph from a
   public subtensor node and writes the neurons — real UIDs, real stake — into a scenario. This was
   the project's weakest point: everything was mock up to here. The new path is read-only (no wallet,
@@ -31,7 +31,7 @@ python3 -m pip install -e ".[dev]"
 minersim compare sybil      # the four-mechanism table
 minersim capture 1          # live metagraph -> scenarios/live_netuid1.yaml (needs network, nothing else)
 minersim run scenarios/live_netuid1.yaml
-python -m pytest -q         # 68 passed
+python -m pytest -q         # 70 passed
 ```
 
 The capture, measured on 2026-12-12 against finney (subnet 1): 256 hotkeys, tempo 99, 10 validator

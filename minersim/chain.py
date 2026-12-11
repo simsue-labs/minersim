@@ -169,6 +169,10 @@ def decode_selective_metagraph(payload: bytes) -> dict[str, Any]:
     to 76 — a `0x00` tag when the field was not requested.
     """
     if len(payload) < 3:
+        if payload == b"\x00":
+            raise ChainError(
+                "the node answered None: this subnet is not reportable on this node"
+            )
         raise ChainError(f"payload too short ({len(payload)} bytes)")
     if payload[0] != 1:
         raise ChainError(f"unexpected metagraph discriminant {payload[0]} (expected 1)")
@@ -263,9 +267,14 @@ class ChainClient:
         if result is None:
             raise ChainError(f"subnet {netuid} is not reportable on this node")
         try:
-            return bytes(result)
+            raw = bytes(result)
         except (TypeError, ValueError) as exc:
             raise ChainError(f"metagraph payload was not bytes: {exc}") from exc
+        # The RPC returns Option<SelectiveMetagraph> as bytes: a lone 0x00 is
+        # None, which is how a node says "this netuid is not reportable here".
+        if raw == b"\x00":
+            raise ChainError(f"subnet {netuid} is not reportable on this node (answered None)")
+        return raw
 
     def capture(self, netuid: int) -> Capture:
         payload = self.selective_metagraph(netuid)
