@@ -577,3 +577,21 @@ def test_lint_cli_exit_codes_and_json(tmp_path, capsys):
     rows = json.loads(capsys.readouterr().out)
     assert any(r["name"] == "deterministic" and not r["ok"] for r in rows)
     assert main(["lint", str(tmp_path / "missing.py")]) == 2
+
+
+def test_compare_json_is_machine_readable(tmp_path, capsys):
+    """`compare --json` is what a CI job reads: one object, one row per mechanism."""
+    import json
+
+    from minersim.cli import main
+
+    assert main(["compare", "sybil", "--protocols", "yuma,stake_capped", "--out", str(tmp_path)]) == 0
+    table = capsys.readouterr().out
+    assert "stake_capped" in table
+    assert main([
+        "compare", "sybil", "--protocols", "yuma,stake_capped", "--out", str(tmp_path), "--json",
+    ]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["scenario"] == "sybil"
+    assert [row["protocol"] for row in data["rows"]] == ["yuma", "stake_capped"]
+    assert 0.0 <= data["rows"][0]["consensus_error"] <= 1.0

@@ -73,6 +73,7 @@ README, with the expected output from a clean clone.
 git clone https://github.com/simsue-labs/minersim && cd minersim
 python3 -m pip install -e .
 minersim compare sybil        # the table below, no chain, no stake, no key
+minersim compare sybil --json # the same rows as JSON, for a CI job
 ```
 
 ## Install
@@ -206,7 +207,7 @@ minersim/
   runner.py      run + compare
   cli.py         run · list · compare · serve · validate
 scenarios/       6 ready scenarios
-tests/           50 tests (model, transports, schema, reports, CLI, compare, template, action, plugin, lint, docs claims)
+tests/           51 tests (model, transports, schema, reports, CLI, compare, template, action, plugin, lint, docs claims)
 ```
 
 MIT · built for the 2026 Bittensor Global Hackathon, Track 2 (Tools and Infrastructure).

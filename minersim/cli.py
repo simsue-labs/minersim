@@ -54,6 +54,7 @@ def main(argv: list[str] | None = None) -> int:
     p_cmp.add_argument("scenario")
     p_cmp.add_argument("--protocols", default=None, help="comma separated, default: all")
     p_cmp.add_argument("--out", default="reports")
+    p_cmp.add_argument("--json", action="store_true", help="print the comparison as JSON")
 
     p_serve = sub.add_parser("serve", help="serve the scenario's mock axons over HTTP")
     p_serve.add_argument("scenario")
@@ -204,6 +205,9 @@ def _cmd_compare(args) -> int:
     sc = load_scenario(resolve(args.scenario))
     protocols = [p.strip() for p in args.protocols.split(",")] if args.protocols else None
     result = compare(sc, protocols, Path(args.out))
+    if getattr(args, "json", False):
+        print(json.dumps(result, indent=2))
+        return 0
     header = f"{'protocol':14} {'honest':>7} {'dishonest':>10} {'cons.err':>9} {'top':>7} {'gini':>6} {'copier gap':>11}"
     print(f"MinerSim compare · {result['scenario']} · seed {result['seed']}")
     print(header)
