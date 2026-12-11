@@ -63,7 +63,11 @@ Every number quoted in the README has its command and expected output in
 - 2026-12-11 06:38 KST — submitted on HackQuest (project page shows "submitted to
   2026 Bittensor Global Hackathon").
 - Repository HEAD at submission: `4ae6238` (34 tests, CI green on Python 3.10 and 3.12).
-- Since submission: a plugin protocol for a team's own consensus rule (`docs/PLUGINS.md`) took the
-  suite to 38; the README states the current count and CI runs it on every push.
-- Work continues on the same public repository while judging is open; the README states the
-  test count and CI state, and `docs/JUDGE_CHECKLIST.md` is kept in step with it.
+- Since submission (2026-12-11): a plugin protocol for a team's own consensus rule
+  (`docs/PLUGINS.md`), `minersim lint` (seven property checks on that rule), `compare --json`,
+  loader refusals that name the file and the key, and `tests/test_docs_claims.py`, which re-runs
+  the README's numbers so this file cannot drift from them again.
+- The suite went from 34 tests at submission to **51**; the README states the count and CI runs it
+  on every push, and the docs-claims test fails when the two disagree.
+- Work continues on the same public repository while judging is open; `docs/JUDGE_CHECKLIST.md`
+  kept in step with it.
