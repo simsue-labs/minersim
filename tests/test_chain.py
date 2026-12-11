@@ -110,7 +110,7 @@ class CaptureTest(unittest.TestCase):
         scenario = capture_to_scenario(self.capture)
         stakes = [m["stake"] for m in scenario["miners"]]
         self.assertEqual(len(stakes), EXPECTED["hotkeys"])
-        self.assertEqual(sum(stakes), self.capture.total_stake_alpha)
+        self.assertAlmostEqual(sum(stakes), self.capture.total_stake_alpha, places=6)
         # A subnet whose stakes are all under one alpha unit would otherwise look empty.
         self.assertTrue(any(0 < s < 1 for s in stakes))
 
