@@ -39,6 +39,7 @@ permits, 23 active, 2,457,128 alpha total stake, largest single hotkey holding 7
 `block` inside the metagraph equal to the head the chain reported. Running that scenario replays
 those 256 real stakes through all four mechanisms in 0.5 s.
 
+Checkpoint demo (1 min 25 s, recorded 2026-12-12): https://youtu.be/akth6awMlSk
 Working demo (3 min): https://youtu.be/Nc5eCQmniBc · 48-second clip:
 https://simsue-labs.github.io/minersim/demo/minersim-60s.mp4
 
